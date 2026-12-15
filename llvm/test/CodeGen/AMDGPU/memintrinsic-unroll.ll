@@ -1561,13 +1561,13 @@ define void @memcpy_p0_p4_sz2048(ptr addrspace(0) align 1 %dst, ptr addrspace(4)
 ; ALIGNED-LABEL: memcpy_p0_p4_sz2048:
 ; ALIGNED:       ; %bb.0: ; %entry
 ; ALIGNED-NEXT:    s_waitcnt vmcnt(0) expcnt(0) lgkmcnt(0)
-; ALIGNED-NEXT:    s_mov_b64 s[4:5], 0
+; ALIGNED-NEXT:    s_mov_b64 s[6:7], 0
 ; ALIGNED-NEXT:  .LBB2_1: ; %static-memcpy-expansion-main-body
 ; ALIGNED-NEXT:    ; =>This Inner Loop Header: Depth=1
-; ALIGNED-NEXT:    v_add_co_u32 v4, vcc_lo, v2, s4
-; ALIGNED-NEXT:    v_add_co_ci_u32_e64 v5, null, s5, v3, vcc_lo
-; ALIGNED-NEXT:    v_add_co_u32 v48, vcc_lo, v0, s4
-; ALIGNED-NEXT:    v_add_co_ci_u32_e64 v49, null, s5, v1, vcc_lo
+; ALIGNED-NEXT:    v_add_co_u32 v4, vcc_lo, v2, s6
+; ALIGNED-NEXT:    v_add_co_ci_u32_e64 v5, null, s7, v3, vcc_lo
+; ALIGNED-NEXT:    v_add_co_u32 v48, vcc_lo, v0, s6
+; ALIGNED-NEXT:    v_add_co_ci_u32_e64 v49, null, s7, v1, vcc_lo
 ; ALIGNED-NEXT:    s_clause 0xf
 ; ALIGNED-NEXT:    global_load_dwordx4 v[64:67], v[4:5], off offset:240
 ; ALIGNED-NEXT:    global_load_dwordx4 v[68:71], v[4:5], off offset:224
@@ -1585,475 +1585,476 @@ define void @memcpy_p0_p4_sz2048(ptr addrspace(0) align 1 %dst, ptr addrspace(4)
 ; ALIGNED-NEXT:    global_load_dwordx4 v[12:15], v[4:5], off offset:32
 ; ALIGNED-NEXT:    global_load_dwordx4 v[8:11], v[4:5], off offset:16
 ; ALIGNED-NEXT:    global_load_dwordx4 v[4:7], v[4:5], off
-; ALIGNED-NEXT:    v_add_co_u32 v52, vcc_lo, v48, 6
-; ALIGNED-NEXT:    v_add_co_ci_u32_e64 v53, null, 0, v49, vcc_lo
-; ALIGNED-NEXT:    v_add_co_u32 v50, vcc_lo, v48, 3
-; ALIGNED-NEXT:    v_add_co_ci_u32_e64 v51, null, 0, v49, vcc_lo
-; ALIGNED-NEXT:    s_add_u32 s4, s4, 0x100
-; ALIGNED-NEXT:    s_addc_u32 s5, s5, 0
+; ALIGNED-NEXT:    v_add_co_u32 v50, s4, v48, 3
+; ALIGNED-NEXT:    v_add_co_ci_u32_e64 v51, null, 0, v49, s4
+; ALIGNED-NEXT:    v_add_co_u32 v52, s4, v48, 6
+; ALIGNED-NEXT:    v_add_co_ci_u32_e64 v53, null, 0, v49, s4
+; ALIGNED-NEXT:    s_add_u32 s6, s6, 0x100
+; ALIGNED-NEXT:    s_addc_u32 s7, s7, 0
 ; ALIGNED-NEXT:    s_waitcnt vmcnt(15)
 ; ALIGNED-NEXT:    buffer_store_dword v66, off, s[0:3], s32 offset:168
 ; ALIGNED-NEXT:    buffer_store_dword v67, off, s[0:3], s32 offset:172
 ; ALIGNED-NEXT:    buffer_store_dword v65, off, s[0:3], s32 offset:164
 ; ALIGNED-NEXT:    buffer_store_dword v64, off, s[0:3], s32 offset:160
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v66 offset:244
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v67 offset:248
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v67 offset:249
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v66 offset:245
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v65 offset:240
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v65 offset:241
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v64 offset:236
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v64 offset:237
 ; ALIGNED-NEXT:    v_lshrrev_b32_e32 v54, 24, v66
 ; ALIGNED-NEXT:    v_lshrrev_b32_e32 v55, 8, v66
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v66 offset:244
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v66 offset:245
 ; ALIGNED-NEXT:    v_lshrrev_b32_e32 v66, 24, v67
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v67 offset:248
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v67 offset:249
 ; ALIGNED-NEXT:    v_lshrrev_b32_e32 v67, 8, v67
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v116, 24, v65
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v65, 8, v65
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v117, 24, v64
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v64, 8, v64
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v54 offset:248
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v54, 24, v65
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v65 offset:240
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v65 offset:241
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v65, 8, v65
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v55 offset:246
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v55, 24, v64
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v64 offset:236
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v64 offset:237
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v64, 8, v64
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v66 offset:252
 ; ALIGNED-NEXT:    s_waitcnt vmcnt(14)
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v54, 24, v70
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v66, 24, v70
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v67 offset:250
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v55, 8, v70
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v66, 24, v71
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v67, 8, v70
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v54 offset:244
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v54, 24, v71
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v65 offset:242
 ; ALIGNED-NEXT:    v_lshrrev_b32_e32 v65, 8, v71
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v67, 24, v69
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v55 offset:240
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v55, 24, v69
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v64 offset:238
 ; ALIGNED-NEXT:    v_lshrrev_b32_e32 v64, 8, v69
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v116 offset:244
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v117 offset:240
 ; ALIGNED-NEXT:    buffer_store_dword v70, off, s[0:3], s32 offset:184
 ; ALIGNED-NEXT:    buffer_store_dword v71, off, s[0:3], s32 offset:188
 ; ALIGNED-NEXT:    buffer_store_dword v69, off, s[0:3], s32 offset:180
 ; ALIGNED-NEXT:    buffer_store_dword v68, off, s[0:3], s32 offset:176
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v70 offset:228
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v66 offset:232
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v66, 24, v68
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v67 offset:230
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v67, 8, v68
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v54 offset:236
+; ALIGNED-NEXT:    s_waitcnt vmcnt(13)
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v54, 24, v82
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v71 offset:232
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v71 offset:233
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v71, 8, v82
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v65 offset:234
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v65, 24, v83
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v70 offset:228
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v70 offset:229
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v70, 8, v83
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v55 offset:228
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v55, 24, v81
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v64 offset:226
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v64, 8, v81
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v69 offset:224
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v69 offset:225
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v69, 24, v80
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v66 offset:224
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v66, 8, v80
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v67 offset:222
+; ALIGNED-NEXT:    s_waitcnt vmcnt(12)
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v67, 24, v86
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v68 offset:220
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v68 offset:221
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v69, 24, v68
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v68, 8, v68
-; ALIGNED-NEXT:    s_waitcnt vmcnt(13)
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v70, 24, v82
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v71, 8, v82
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v54 offset:232
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v54, 24, v83
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v55 offset:230
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v55, 8, v83
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v66 offset:236
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v66, 24, v81
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v65 offset:234
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v65, 8, v81
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v67 offset:228
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v67, 24, v80
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v64 offset:226
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v64, 8, v80
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v69 offset:224
-; ALIGNED-NEXT:    s_waitcnt vmcnt(12)
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v69, 24, v86
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v68 offset:222
 ; ALIGNED-NEXT:    v_lshrrev_b32_e32 v68, 8, v86
 ; ALIGNED-NEXT:    buffer_store_dword v82, off, s[0:3], s32 offset:136
 ; ALIGNED-NEXT:    buffer_store_dword v83, off, s[0:3], s32 offset:140
 ; ALIGNED-NEXT:    buffer_store_dword v81, off, s[0:3], s32 offset:132
 ; ALIGNED-NEXT:    buffer_store_dword v80, off, s[0:3], s32 offset:128
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v82 offset:212
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v54 offset:216
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v54, 24, v87
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v71 offset:214
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v71, 8, v87
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v65 offset:220
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v65, 24, v85
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v83 offset:216
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v83 offset:217
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v83, 8, v85
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v70 offset:218
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v70, 24, v84
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v82 offset:212
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v82 offset:213
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v82, 8, v84
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v55 offset:212
+; ALIGNED-NEXT:    s_waitcnt vmcnt(11)
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v55, 24, v98
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v64 offset:210
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v64, 8, v98
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v81 offset:208
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v81 offset:209
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v81, 24, v99
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v69 offset:208
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v69, 8, v99
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v66 offset:206
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v66, 24, v97
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v80 offset:204
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v80 offset:205
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v80, 24, v87
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v81, 8, v87
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v82, 24, v85
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v83, 8, v85
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v70 offset:216
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v70, 24, v84
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v71 offset:214
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v71, 8, v84
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v54 offset:220
-; ALIGNED-NEXT:    s_waitcnt vmcnt(11)
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v54, 24, v98
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v55 offset:218
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v55, 8, v98
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v66 offset:212
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v66, 24, v99
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v65 offset:210
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v65, 8, v99
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v67 offset:208
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v67, 24, v97
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v64 offset:206
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v64, 8, v97
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v80, 8, v97
 ; ALIGNED-NEXT:    buffer_store_dword v86, off, s[0:3], s32 offset:152
 ; ALIGNED-NEXT:    buffer_store_dword v87, off, s[0:3], s32 offset:156
 ; ALIGNED-NEXT:    buffer_store_dword v85, off, s[0:3], s32 offset:148
 ; ALIGNED-NEXT:    buffer_store_dword v84, off, s[0:3], s32 offset:144
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v86 offset:196
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v67 offset:200
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v67, 24, v96
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v68 offset:198
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v68, 8, v96
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v87 offset:200
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v87 offset:201
+; ALIGNED-NEXT:    s_waitcnt vmcnt(10)
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v87, 8, v102
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v54 offset:204
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v54, 24, v102
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v71 offset:202
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v71, 24, v103
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v86 offset:196
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v86 offset:197
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v86, 8, v103
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v65 offset:196
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v65, 24, v100
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v83 offset:194
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v83, 8, v100
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v85 offset:192
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v85 offset:193
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v85, 24, v101
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v70 offset:192
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v70, 8, v101
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v82 offset:190
+; ALIGNED-NEXT:    s_waitcnt vmcnt(9)
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v82, 24, v114
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v84 offset:188
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v84 offset:189
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v84, 24, v96
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v85, 8, v96
-; ALIGNED-NEXT:    s_waitcnt vmcnt(10)
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v86, 24, v102
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v87, 8, v102
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v69 offset:200
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v69, 24, v103
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v68 offset:198
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v68, 8, v103
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v80 offset:204
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v80, 24, v100
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v81 offset:202
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v81, 8, v100
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v82 offset:196
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v82, 24, v101
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v83 offset:194
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v83, 8, v101
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v70 offset:192
-; ALIGNED-NEXT:    s_waitcnt vmcnt(9)
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v70, 24, v114
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v71 offset:190
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v71, 8, v114
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v84, 8, v114
 ; ALIGNED-NEXT:    buffer_store_dword v98, off, s[0:3], s32 offset:232
 ; ALIGNED-NEXT:    buffer_store_dword v99, off, s[0:3], s32 offset:236
 ; ALIGNED-NEXT:    buffer_store_dword v97, off, s[0:3], s32 offset:228
 ; ALIGNED-NEXT:    buffer_store_dword v96, off, s[0:3], s32 offset:224
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v98 offset:180
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v55 offset:184
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v55, 24, v115
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v64 offset:182
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v64, 8, v115
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v81 offset:188
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v81, 24, v113
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v99 offset:184
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v99 offset:185
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v99, 8, v113
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v69 offset:186
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v69, 24, v112
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v98 offset:180
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v98 offset:181
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v98, 8, v112
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v66 offset:180
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v80 offset:178
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v97 offset:176
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v97 offset:177
+; ALIGNED-NEXT:    s_waitcnt vmcnt(8)
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v97, 24, v39
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v67 offset:176
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v68 offset:174
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v96 offset:172
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v96 offset:173
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v96, 24, v115
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v97, 8, v115
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v98, 24, v113
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v99, 8, v113
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v54 offset:184
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v54, 24, v112
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v55 offset:182
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v55, 8, v112
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v66 offset:188
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v65 offset:186
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v67 offset:180
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v64 offset:178
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v84 offset:176
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v85 offset:174
 ; ALIGNED-NEXT:    buffer_store_dword v103, off, s[0:3], s32 offset:252
 ; ALIGNED-NEXT:    buffer_store_dword v102, off, s[0:3], s32 offset:248
 ; ALIGNED-NEXT:    buffer_store_dword v101, off, s[0:3], s32 offset:244
 ; ALIGNED-NEXT:    buffer_store_dword v100, off, s[0:3], s32 offset:240
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v87 offset:166
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v87, 8, v36
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v66, 24, v38
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v80, 8, v38
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v67, 8, v39
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v68, 24, v37
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v96, 8, v37
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v54 offset:168
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v54, 24, v36
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v102 offset:164
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v102 offset:165
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v103 offset:168
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v103 offset:169
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v100 offset:156
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v100 offset:157
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v101 offset:160
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v101 offset:161
-; ALIGNED-NEXT:    s_waitcnt vmcnt(8)
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v100, 24, v36
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v66, 24, v38
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v65, 8, v38
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v67, 24, v39
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v64, 8, v39
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v84, 24, v37
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v85, 8, v37
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v101, 8, v36
 ; ALIGNED-NEXT:    s_waitcnt vmcnt(7)
 ; ALIGNED-NEXT:    v_lshrrev_b32_e32 v102, 24, v34
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v103, 8, v34
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v86 offset:168
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v71 offset:172
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v71, 8, v34
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v86 offset:170
 ; ALIGNED-NEXT:    v_lshrrev_b32_e32 v86, 24, v35
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v87 offset:166
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v87, 8, v35
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v69 offset:172
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v69, 24, v33
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v68 offset:170
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v68, 8, v33
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v80 offset:160
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v80, 24, v32
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v81 offset:158
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v81, 8, v32
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v82 offset:164
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v83 offset:162
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v103 offset:168
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v103 offset:169
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v103, 8, v35
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v65 offset:160
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v65, 24, v33
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v83 offset:158
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v83, 8, v33
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v100 offset:156
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v100 offset:157
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v100, 24, v32
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v85 offset:164
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v85, 8, v32
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v70 offset:162
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v101 offset:160
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v101 offset:161
 ; ALIGNED-NEXT:    buffer_store_dword v114, off, s[0:3], s32 offset:200
 ; ALIGNED-NEXT:    buffer_store_dword v115, off, s[0:3], s32 offset:204
 ; ALIGNED-NEXT:    buffer_store_dword v113, off, s[0:3], s32 offset:196
 ; ALIGNED-NEXT:    buffer_store_dword v112, off, s[0:3], s32 offset:192
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v70 offset:152
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v82 offset:152
 ; ALIGNED-NEXT:    s_waitcnt vmcnt(6)
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v70, 24, v28
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v71 offset:150
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v71, 8, v28
-; ALIGNED-NEXT:    v_cmp_lt_u64_e64 vcc_lo, s[4:5], 0x800
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v82, 24, v30
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v83, 8, v30
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v82, 24, v31
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v114 offset:148
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v114 offset:149
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v114, 8, v28
+; ALIGNED-NEXT:    v_cmp_lt_u64_e64 vcc_lo, s[6:7], 0x800
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v70, 24, v30
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v101, 8, v30
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v84 offset:150
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v84, 8, v31
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v55 offset:156
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v55, 24, v29
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v115 offset:152
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v115 offset:153
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v114 offset:149
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v115, 8, v29
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v64 offset:154
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v64, 24, v28
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v81 offset:148
+; ALIGNED-NEXT:    s_waitcnt vmcnt(5)
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v81, 24, v26
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v99 offset:146
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v99, 8, v26
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v113 offset:144
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v113 offset:145
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v113, 24, v27
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v69 offset:144
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v69, 8, v27
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v98 offset:142
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v98, 24, v25
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v112 offset:140
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v112 offset:141
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v112, 24, v31
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v113, 8, v31
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v114, 24, v29
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v115, 8, v29
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v96 offset:156
-; ALIGNED-NEXT:    s_waitcnt vmcnt(5)
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v96, 24, v26
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v97 offset:154
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v97, 8, v26
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v98 offset:148
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v98, 24, v27
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v99 offset:146
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v54 offset:144
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v55 offset:142
 ; ALIGNED-NEXT:    buffer_store_dword v38, off, s[0:3], s32 offset:216
 ; ALIGNED-NEXT:    buffer_store_dword v39, off, s[0:3], s32 offset:220
 ; ALIGNED-NEXT:    buffer_store_dword v37, off, s[0:3], s32 offset:212
 ; ALIGNED-NEXT:    buffer_store_dword v36, off, s[0:3], s32 offset:208
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v100 offset:128
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v97 offset:140
+; ALIGNED-NEXT:    s_waitcnt vmcnt(4)
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v97, 24, v22
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v87 offset:126
 ; ALIGNED-NEXT:    s_waitcnt vmcnt(3)
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v100, 24, v18
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v99, 8, v27
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v38 offset:132
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v87, 24, v18
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v112, 8, v25
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v66 offset:136
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v80 offset:134
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v39 offset:136
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v39 offset:137
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v39, 8, v22
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v67 offset:138
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v38 offset:132
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v38 offset:133
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v68 offset:132
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v96 offset:130
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v37 offset:128
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v37 offset:129
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v54 offset:128
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v36 offset:124
 ; ALIGNED-NEXT:    flat_store_byte v[48:49], v36 offset:128
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v66 offset:136
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v65 offset:134
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v67 offset:140
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v64 offset:138
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v84 offset:132
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v85 offset:130
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v101 offset:126
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v101, 8, v18
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v36, 8, v18
 ; ALIGNED-NEXT:    buffer_store_dword v34, off, s[0:3], s32 offset:40
 ; ALIGNED-NEXT:    buffer_store_dword v35, off, s[0:3], s32 offset:44
 ; ALIGNED-NEXT:    buffer_store_dword v33, off, s[0:3], s32 offset:36
 ; ALIGNED-NEXT:    buffer_store_dword v32, off, s[0:3], s32 offset:32
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v34 offset:116
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v102 offset:120
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v71 offset:118
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v86 offset:124
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v35 offset:120
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v35 offset:121
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v103 offset:122
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v34 offset:116
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v34 offset:117
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v65 offset:116
+; ALIGNED-NEXT:    s_waitcnt vmcnt(2)
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v65, 24, v14
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v83 offset:114
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v33 offset:112
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v33 offset:113
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v100 offset:112
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v85 offset:110
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v32 offset:108
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v32 offset:109
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v102 offset:120
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v103 offset:118
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v86 offset:124
-; ALIGNED-NEXT:    s_waitcnt vmcnt(2)
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v86, 24, v14
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v87 offset:122
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v69 offset:116
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v68 offset:114
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v80 offset:112
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v81 offset:110
 ; ALIGNED-NEXT:    buffer_store_dword v30, off, s[0:3], s32 offset:56
 ; ALIGNED-NEXT:    buffer_store_dword v31, off, s[0:3], s32 offset:60
 ; ALIGNED-NEXT:    buffer_store_dword v29, off, s[0:3], s32 offset:52
 ; ALIGNED-NEXT:    buffer_store_dword v28, off, s[0:3], s32 offset:48
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v30 offset:100
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v82 offset:108
+; ALIGNED-NEXT:    s_waitcnt vmcnt(1)
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v82, 24, v10
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v114 offset:94
+; ALIGNED-NEXT:    s_waitcnt vmcnt(0)
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v114, 24, v6
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v67, 24, v23
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v102, 24, v19
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v83, 8, v14
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v31 offset:104
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v31 offset:105
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v30 offset:101
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v29 offset:96
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v29 offset:97
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v31, 8, v10
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v28 offset:92
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v28 offset:93
-; ALIGNED-NEXT:    s_waitcnt vmcnt(1)
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v30, 24, v10
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v70 offset:96
-; ALIGNED-NEXT:    s_waitcnt vmcnt(0)
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v70, 24, v6
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v54, 24, v25
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v32, 24, v19
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v87, 8, v14
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v31, 8, v10
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v71 offset:94
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v71, 8, v6
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v55, 8, v25
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v33, 8, v19
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v36, 24, v24
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v37, 8, v24
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v34, 24, v17
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v69, 24, v15
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v82 offset:104
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v82, 24, v11
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v83 offset:102
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v112 offset:108
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v113 offset:106
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v114 offset:100
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v28, 8, v6
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v66, 24, v24
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v33, 24, v15
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v70 offset:104
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v101 offset:102
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v84 offset:106
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v84, 24, v11
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v30 offset:100
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v30 offset:101
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v55 offset:100
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v115 offset:98
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v29 offset:96
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v29 offset:97
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v64 offset:96
 ; ALIGNED-NEXT:    buffer_store_dword v26, off, s[0:3], s32 offset:8
 ; ALIGNED-NEXT:    buffer_store_dword v27, off, s[0:3], s32 offset:12
 ; ALIGNED-NEXT:    buffer_store_dword v25, off, s[0:3], s32 offset:4
 ; ALIGNED-NEXT:    buffer_store_dword v24, off, s[0:3], s32
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v26 offset:84
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v81 offset:88
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v81, 24, v7
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v80, 8, v24
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v38, 8, v23
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v68, 24, v21
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v96, 8, v21
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v37, 24, v20
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v54, 8, v20
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v71, 8, v19
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v86, 24, v17
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v35, 8, v17
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v103, 24, v16
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v34, 8, v16
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v100, 8, v15
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v85, 24, v13
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v32, 8, v13
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v70, 24, v12
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v101, 8, v12
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v30, 8, v11
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v55, 24, v9
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v115, 8, v9
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v29, 24, v8
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v64, 8, v8
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v99 offset:86
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v99, 8, v7
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v113 offset:92
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v113, 24, v5
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v27 offset:88
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v27 offset:89
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v27, 8, v5
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v69 offset:90
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v69, 24, v4
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v26 offset:84
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v26 offset:85
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v26, 8, v4
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v98 offset:84
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v112 offset:82
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v25 offset:80
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v25 offset:81
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v66 offset:80
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v80 offset:78
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v24 offset:76
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v24 offset:77
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v24, 24, v7
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v38, 24, v22
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v39, 8, v22
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v66, 24, v23
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v65, 8, v23
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v67, 24, v21
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v64, 8, v21
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v84, 24, v20
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v85, 8, v20
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v35, 8, v17
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v102, 24, v16
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v103, 8, v16
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v68, 8, v15
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v80, 24, v13
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v81, 8, v13
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v28, 24, v12
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v29, 8, v12
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v83, 8, v11
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v112, 24, v9
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v113, 8, v9
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v114, 24, v8
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v115, 8, v8
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v25, 8, v7
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v26, 24, v5
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v27, 8, v5
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v96 offset:88
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v96, 24, v4
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v97 offset:86
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v97, 8, v4
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v98 offset:92
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v99 offset:90
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v54 offset:84
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v55 offset:82
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v36 offset:80
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v37 offset:78
 ; ALIGNED-NEXT:    buffer_store_dword v22, off, s[0:3], s32 offset:24
 ; ALIGNED-NEXT:    buffer_store_dword v23, off, s[0:3], s32 offset:28
 ; ALIGNED-NEXT:    buffer_store_dword v21, off, s[0:3], s32 offset:20
 ; ALIGNED-NEXT:    buffer_store_dword v20, off, s[0:3], s32 offset:16
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v22 offset:68
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v97 offset:72
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v39 offset:70
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v67 offset:76
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v23 offset:72
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v23 offset:73
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v38 offset:74
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v22 offset:68
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v22 offset:69
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v68 offset:68
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v96 offset:66
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v21 offset:64
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v21 offset:65
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v37 offset:64
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v54 offset:62
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v20 offset:60
 ; ALIGNED-NEXT:    flat_store_byte v[48:49], v20 offset:64
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v38 offset:72
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v39 offset:70
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v66 offset:76
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v65 offset:74
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v67 offset:68
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v64 offset:66
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v84 offset:64
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v85 offset:62
 ; ALIGNED-NEXT:    buffer_store_dword v18, off, s[0:3], s32 offset:104
 ; ALIGNED-NEXT:    buffer_store_dword v19, off, s[0:3], s32 offset:108
 ; ALIGNED-NEXT:    buffer_store_dword v17, off, s[0:3], s32 offset:100
 ; ALIGNED-NEXT:    buffer_store_dword v16, off, s[0:3], s32 offset:96
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v100 offset:56
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v101 offset:54
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v32 offset:60
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v33 offset:58
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v34 offset:52
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v18 offset:52
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v87 offset:56
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v36 offset:54
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v102 offset:60
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v19 offset:56
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v19 offset:57
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v71 offset:58
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v18 offset:52
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v18 offset:53
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v86 offset:52
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v17 offset:48
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v35 offset:50
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v17 offset:49
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v102 offset:48
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v103 offset:48
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v16 offset:44
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v103 offset:46
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v34 offset:46
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v16 offset:45
 ; ALIGNED-NEXT:    buffer_store_dword v14, off, s[0:3], s32 offset:120
 ; ALIGNED-NEXT:    buffer_store_dword v15, off, s[0:3], s32 offset:124
 ; ALIGNED-NEXT:    buffer_store_dword v13, off, s[0:3], s32 offset:116
 ; ALIGNED-NEXT:    buffer_store_dword v12, off, s[0:3], s32 offset:112
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v14 offset:36
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v86 offset:40
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v87 offset:38
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v65 offset:40
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v83 offset:38
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v15 offset:40
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v69 offset:44
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v33 offset:44
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v15 offset:41
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v68 offset:42
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v100 offset:42
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v14 offset:37
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v80 offset:36
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v85 offset:36
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v13 offset:32
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v81 offset:34
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v32 offset:34
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v13 offset:33
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v28 offset:32
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v70 offset:32
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v12 offset:28
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v29 offset:30
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v101 offset:30
 ; ALIGNED-NEXT:    flat_store_byte v[48:49], v12 offset:32
 ; ALIGNED-NEXT:    buffer_store_dword v10, off, s[0:3], s32 offset:72
 ; ALIGNED-NEXT:    buffer_store_dword v11, off, s[0:3], s32 offset:76
 ; ALIGNED-NEXT:    buffer_store_dword v9, off, s[0:3], s32 offset:68
 ; ALIGNED-NEXT:    buffer_store_dword v8, off, s[0:3], s32 offset:64
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v10 offset:20
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v30 offset:24
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v82 offset:24
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v31 offset:22
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v11 offset:24
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v82 offset:28
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v84 offset:28
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v11 offset:25
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v83 offset:26
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v30 offset:26
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v10 offset:21
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v112 offset:20
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v55 offset:20
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v9 offset:16
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v113 offset:18
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v115 offset:18
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v9 offset:17
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v114 offset:16
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v29 offset:16
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v8 offset:12
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v115 offset:14
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v64 offset:14
 ; ALIGNED-NEXT:    flat_store_byte v[48:49], v8 offset:16
 ; ALIGNED-NEXT:    buffer_store_dword v6, off, s[0:3], s32 offset:88
 ; ALIGNED-NEXT:    buffer_store_dword v7, off, s[0:3], s32 offset:92
 ; ALIGNED-NEXT:    buffer_store_dword v5, off, s[0:3], s32 offset:84
 ; ALIGNED-NEXT:    buffer_store_dword v4, off, s[0:3], s32 offset:80
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v6 offset:4
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v70 offset:8
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v71 offset:6
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v114 offset:8
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v28 offset:6
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v7 offset:8
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v24 offset:12
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v81 offset:12
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v7 offset:9
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v25 offset:10
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v99 offset:10
 ; ALIGNED-NEXT:    flat_store_byte v[48:49], v6 offset:8
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v26 offset:4
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v113 offset:4
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[52:53], v5
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v27 offset:2
 ; ALIGNED-NEXT:    flat_store_byte v[48:49], v5 offset:4
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v96
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v69
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v4 offset:2
-; ALIGNED-NEXT:    flat_store_byte v[48:49], v97 offset:1
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v26 offset:1
 ; ALIGNED-NEXT:    flat_store_byte v[48:49], v4
 ; ALIGNED-NEXT:    s_cbranch_vccnz .LBB2_1
 ; ALIGNED-NEXT:  ; %bb.2: ; %static-memcpy-post-expansion
@@ -3600,14 +3601,14 @@ define void @memcpy_p0_p5_sz2048(ptr addrspace(0) align 1 %dst, ptr addrspace(5)
 ; CHECK-NEXT:    buffer_load_dword v54, v2, s[0:3], 0 offen offset:168
 ; CHECK-NEXT:    buffer_load_dword v53, v2, s[0:3], 0 offen offset:164
 ; CHECK-NEXT:    buffer_load_dword v52, v2, s[0:3], 0 offen offset:160
-; CHECK-NEXT:    buffer_load_dword v71, v2, s[0:3], 0 offen offset:156
-; CHECK-NEXT:    buffer_load_dword v70, v2, s[0:3], 0 offen offset:152
-; CHECK-NEXT:    buffer_load_dword v69, v2, s[0:3], 0 offen offset:148
-; CHECK-NEXT:    buffer_load_dword v68, v2, s[0:3], 0 offen offset:144
-; CHECK-NEXT:    buffer_load_dword v83, v2, s[0:3], 0 offen offset:140
-; CHECK-NEXT:    buffer_load_dword v82, v2, s[0:3], 0 offen offset:136
-; CHECK-NEXT:    buffer_load_dword v81, v2, s[0:3], 0 offen offset:132
-; CHECK-NEXT:    buffer_load_dword v80, v2, s[0:3], 0 offen offset:128
+; CHECK-NEXT:    buffer_load_dword v71, v2, s[0:3], 0 offen offset:140
+; CHECK-NEXT:    buffer_load_dword v83, v2, s[0:3], 0 offen offset:156
+; CHECK-NEXT:    buffer_load_dword v82, v2, s[0:3], 0 offen offset:152
+; CHECK-NEXT:    buffer_load_dword v81, v2, s[0:3], 0 offen offset:148
+; CHECK-NEXT:    buffer_load_dword v80, v2, s[0:3], 0 offen offset:144
+; CHECK-NEXT:    buffer_load_dword v70, v2, s[0:3], 0 offen offset:136
+; CHECK-NEXT:    buffer_load_dword v69, v2, s[0:3], 0 offen offset:132
+; CHECK-NEXT:    buffer_load_dword v68, v2, s[0:3], 0 offen offset:128
 ; CHECK-NEXT:    buffer_load_dword v84, v2, s[0:3], 0 offen
 ; CHECK-NEXT:    buffer_load_dword v85, v2, s[0:3], 0 offen offset:4
 ; CHECK-NEXT:    buffer_load_dword v86, v2, s[0:3], 0 offen offset:8
@@ -3636,10 +3637,10 @@ define void @memcpy_p0_p5_sz2048(ptr addrspace(0) align 1 %dst, ptr addrspace(5)
 ; CHECK-NEXT:    flat_store_dwordx4 v[102:103], v[64:67] offset:128
 ; CHECK-NEXT:    s_waitcnt vmcnt(16)
 ; CHECK-NEXT:    flat_store_dwordx4 v[102:103], v[52:55] offset:112
-; CHECK-NEXT:    s_waitcnt vmcnt(12)
-; CHECK-NEXT:    flat_store_dwordx4 v[102:103], v[68:71] offset:96
+; CHECK-NEXT:    s_waitcnt vmcnt(11)
+; CHECK-NEXT:    flat_store_dwordx4 v[102:103], v[80:83] offset:96
 ; CHECK-NEXT:    s_waitcnt vmcnt(8)
-; CHECK-NEXT:    flat_store_dwordx4 v[100:101], v[80:83] offset:128
+; CHECK-NEXT:    flat_store_dwordx4 v[100:101], v[68:71] offset:128
 ; CHECK-NEXT:    flat_store_dwordx4 v[102:103], v[23:26] offset:64
 ; CHECK-NEXT:    flat_store_dwordx4 v[102:103], v[19:22] offset:48
 ; CHECK-NEXT:    flat_store_dwordx4 v[102:103], v[15:18] offset:32
@@ -8510,8 +8511,8 @@ define void @memmove_p0_p4_sz2048(ptr addrspace(0) align 1 %dst, ptr addrspace(4
 ; ALIGNED-NEXT:    global_load_dwordx4 v[20:23], v[2:3], off offset:64
 ; ALIGNED-NEXT:    global_load_dwordx4 v[16:19], v[2:3], off offset:48
 ; ALIGNED-NEXT:    global_load_dwordx4 v[12:15], v[2:3], off offset:32
-; ALIGNED-NEXT:    global_load_dwordx4 v[4:7], v[2:3], off
 ; ALIGNED-NEXT:    global_load_dwordx4 v[8:11], v[2:3], off offset:16
+; ALIGNED-NEXT:    global_load_dwordx4 v[4:7], v[2:3], off
 ; ALIGNED-NEXT:    v_add_co_u32 v48, vcc_lo, v0, 6
 ; ALIGNED-NEXT:    v_add_co_ci_u32_e64 v49, null, 0, v1, vcc_lo
 ; ALIGNED-NEXT:    v_add_co_u32 v50, vcc_lo, v0, 3
@@ -8525,21 +8526,21 @@ define void @memmove_p0_p4_sz2048(ptr addrspace(0) align 1 %dst, ptr addrspace(4
 ; ALIGNED-NEXT:    buffer_store_dword v55, off, s[0:3], s32 offset:172
 ; ALIGNED-NEXT:    buffer_store_dword v53, off, s[0:3], s32 offset:164
 ; ALIGNED-NEXT:    buffer_store_dword v52, off, s[0:3], s32 offset:160
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v54 offset:244
 ; ALIGNED-NEXT:    v_lshrrev_b32_e32 v112, 24, v54
 ; ALIGNED-NEXT:    v_lshrrev_b32_e32 v113, 8, v54
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v55 offset:248
 ; ALIGNED-NEXT:    v_lshrrev_b32_e32 v114, 24, v55
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v54 offset:244
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v55 offset:248
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v55 offset:249
 ; ALIGNED-NEXT:    v_lshrrev_b32_e32 v55, 8, v55
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v54 offset:245
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v54, 24, v53
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v53 offset:240
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v115, 8, v53
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v53 offset:241
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v53, 24, v52
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v52 offset:236
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v52 offset:237
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v54, 24, v53
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v53, 8, v53
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v115, 24, v52
 ; ALIGNED-NEXT:    v_lshrrev_b32_e32 v52, 8, v52
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v112 offset:248
 ; ALIGNED-NEXT:    s_waitcnt vmcnt(14)
@@ -8552,371 +8553,372 @@ define void @memmove_p0_p4_sz2048(ptr addrspace(0) align 1 %dst, ptr addrspace(4
 ; ALIGNED-NEXT:    v_lshrrev_b32_e32 v55, 8, v67
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v54 offset:244
 ; ALIGNED-NEXT:    v_lshrrev_b32_e32 v54, 24, v65
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v53 offset:242
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v53, 8, v65
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v115 offset:240
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v115, 24, v64
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v115 offset:242
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v115, 8, v65
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v53 offset:240
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v53, 24, v64
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v52 offset:238
 ; ALIGNED-NEXT:    v_lshrrev_b32_e32 v52, 8, v64
 ; ALIGNED-NEXT:    buffer_store_dword v66, off, s[0:3], s32 offset:184
 ; ALIGNED-NEXT:    buffer_store_dword v67, off, s[0:3], s32 offset:188
 ; ALIGNED-NEXT:    buffer_store_dword v65, off, s[0:3], s32 offset:180
 ; ALIGNED-NEXT:    buffer_store_dword v64, off, s[0:3], s32 offset:176
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v66 offset:228
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v112 offset:232
+; ALIGNED-NEXT:    s_waitcnt vmcnt(13)
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v112, 24, v70
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v113 offset:230
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v113, 8, v70
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v114 offset:236
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v114, 24, v71
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v67 offset:232
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v67 offset:233
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v67, 8, v71
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v55 offset:234
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v55, 24, v69
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v66 offset:228
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v66 offset:229
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v66, 8, v69
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v54 offset:228
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v54, 24, v68
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v115 offset:226
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v115, 8, v68
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v65 offset:224
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v65 offset:225
+; ALIGNED-NEXT:    s_waitcnt vmcnt(12)
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v65, 24, v82
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v53 offset:224
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v53, 8, v82
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v52 offset:222
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v52, 24, v83
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v64 offset:220
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v64 offset:221
-; ALIGNED-NEXT:    s_waitcnt vmcnt(13)
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v64, 24, v70
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v65, 8, v70
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v66, 24, v71
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v67, 8, v71
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v112 offset:232
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v112, 24, v69
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v113 offset:230
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v113, 8, v69
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v114 offset:236
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v114, 24, v68
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v55 offset:234
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v55, 8, v68
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v54 offset:228
-; ALIGNED-NEXT:    s_waitcnt vmcnt(12)
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v54, 24, v82
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v53 offset:226
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v53, 8, v82
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v115 offset:224
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v115, 24, v83
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v52 offset:222
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v52, 8, v83
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v64, 8, v83
 ; ALIGNED-NEXT:    buffer_store_dword v70, off, s[0:3], s32 offset:136
 ; ALIGNED-NEXT:    buffer_store_dword v71, off, s[0:3], s32 offset:140
 ; ALIGNED-NEXT:    buffer_store_dword v69, off, s[0:3], s32 offset:132
 ; ALIGNED-NEXT:    buffer_store_dword v68, off, s[0:3], s32 offset:128
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v70 offset:212
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v112 offset:216
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v112, 24, v81
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v113 offset:214
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v113, 8, v81
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v71 offset:216
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v71 offset:217
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v71, 8, v80
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v114 offset:220
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v114, 24, v80
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v67 offset:218
+; ALIGNED-NEXT:    s_waitcnt vmcnt(11)
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v67, 24, v86
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v70 offset:212
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v70 offset:213
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v70, 8, v86
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v55 offset:212
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v55, 24, v87
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v66 offset:210
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v66, 8, v87
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v69 offset:208
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v69 offset:209
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v69, 24, v85
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v54 offset:208
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v54, 8, v85
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v115 offset:206
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v115, 24, v84
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v68 offset:204
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v68 offset:205
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v68, 24, v81
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v69, 8, v81
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v70, 24, v80
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v71, 8, v80
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v64 offset:216
-; ALIGNED-NEXT:    s_waitcnt vmcnt(11)
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v64, 24, v86
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v65 offset:214
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v65, 8, v86
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v66 offset:220
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v66, 24, v87
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v67 offset:218
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v67, 8, v87
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v112 offset:212
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v112, 24, v85
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v113 offset:210
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v113, 8, v85
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v114 offset:208
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v114, 24, v84
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v55 offset:206
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v55, 8, v84
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v68, 8, v84
 ; ALIGNED-NEXT:    buffer_store_dword v82, off, s[0:3], s32 offset:152
 ; ALIGNED-NEXT:    buffer_store_dword v83, off, s[0:3], s32 offset:156
 ; ALIGNED-NEXT:    buffer_store_dword v81, off, s[0:3], s32 offset:148
 ; ALIGNED-NEXT:    buffer_store_dword v80, off, s[0:3], s32 offset:144
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v82 offset:196
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v65 offset:200
+; ALIGNED-NEXT:    s_waitcnt vmcnt(10)
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v65, 24, v98
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v53 offset:198
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v53, 8, v98
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v52 offset:204
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v52, 24, v99
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v83 offset:200
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v83 offset:201
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v83, 8, v99
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v64 offset:202
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v64, 24, v96
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v82 offset:196
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v82 offset:197
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v82, 8, v96
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v112 offset:196
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v112, 24, v97
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v113 offset:194
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v113, 8, v97
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v71 offset:190
+; ALIGNED-NEXT:    s_waitcnt vmcnt(9)
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v71, 24, v103
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v81 offset:192
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v81 offset:193
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v81, 24, v102
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v114 offset:192
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v114, 8, v102
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v80 offset:188
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v80 offset:189
-; ALIGNED-NEXT:    s_waitcnt vmcnt(10)
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v80, 24, v98
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v81, 8, v98
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v82, 24, v99
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v83, 8, v99
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v54 offset:200
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v54, 24, v96
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v53 offset:198
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v53, 8, v96
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v115 offset:204
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v115, 24, v97
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v52 offset:202
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v52, 8, v97
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v68 offset:196
-; ALIGNED-NEXT:    s_waitcnt vmcnt(9)
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v68, 24, v102
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v69 offset:194
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v69, 8, v102
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v70 offset:192
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v70, 24, v103
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v71 offset:190
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v71, 8, v103
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v80, 8, v103
 ; ALIGNED-NEXT:    buffer_store_dword v86, off, s[0:3], s32 offset:232
 ; ALIGNED-NEXT:    buffer_store_dword v87, off, s[0:3], s32 offset:236
 ; ALIGNED-NEXT:    buffer_store_dword v85, off, s[0:3], s32 offset:228
 ; ALIGNED-NEXT:    buffer_store_dword v84, off, s[0:3], s32 offset:224
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v86 offset:180
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v67 offset:184
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v67, 24, v101
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v70 offset:182
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v70, 8, v101
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v55 offset:188
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v55, 24, v100
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v87 offset:184
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v87 offset:185
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v87, 8, v100
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v66 offset:186
+; ALIGNED-NEXT:    s_waitcnt vmcnt(8)
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v66, 24, v38
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v86 offset:180
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v86 offset:181
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v86, 8, v38
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v69 offset:180
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v69, 24, v39
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v54 offset:178
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v54, 8, v39
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v85 offset:176
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v85 offset:177
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v85, 24, v37
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v115 offset:176
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v115, 8, v37
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v68 offset:174
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v68, 24, v36
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v84 offset:172
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v84 offset:173
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v84, 24, v101
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v85, 8, v101
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v86, 24, v100
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v87, 8, v100
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v64 offset:184
-; ALIGNED-NEXT:    s_waitcnt vmcnt(8)
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v64, 24, v38
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v65 offset:182
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v65, 8, v38
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v66 offset:188
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v66, 24, v39
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v67 offset:186
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v67, 8, v39
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v112 offset:180
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v112, 24, v37
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v113 offset:178
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v113, 8, v37
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v114 offset:176
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v114, 24, v36
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v55 offset:174
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v55, 8, v36
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v84, 8, v36
 ; ALIGNED-NEXT:    buffer_store_dword v99, off, s[0:3], s32 offset:252
 ; ALIGNED-NEXT:    buffer_store_dword v98, off, s[0:3], s32 offset:248
 ; ALIGNED-NEXT:    buffer_store_dword v97, off, s[0:3], s32 offset:244
 ; ALIGNED-NEXT:    buffer_store_dword v96, off, s[0:3], s32 offset:240
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v65 offset:168
+; ALIGNED-NEXT:    s_waitcnt vmcnt(7)
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v65, 24, v34
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v53 offset:166
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v53, 8, v34
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v98 offset:164
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v98 offset:165
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v98, 24, v35
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v52 offset:172
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v52, 8, v35
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v83 offset:170
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v83, 24, v33
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v99 offset:168
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v99 offset:169
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v99, 8, v33
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v64 offset:160
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v64, 24, v32
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v82 offset:158
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v82, 8, v32
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v96 offset:156
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v96 offset:157
+; ALIGNED-NEXT:    s_waitcnt vmcnt(6)
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v96, 24, v30
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v112 offset:164
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v112, 8, v30
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v113 offset:162
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v97 offset:160
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v97 offset:161
-; ALIGNED-NEXT:    s_waitcnt vmcnt(7)
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v96, 24, v34
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v97, 8, v34
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v98, 24, v35
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v99, 8, v35
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v80 offset:168
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v80, 24, v33
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v81 offset:166
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v81, 8, v33
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v82 offset:172
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v82, 24, v32
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v83 offset:170
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v83, 8, v32
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v54 offset:160
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v53 offset:158
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v115 offset:164
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v52 offset:162
 ; ALIGNED-NEXT:    buffer_store_dword v102, off, s[0:3], s32 offset:200
 ; ALIGNED-NEXT:    buffer_store_dword v103, off, s[0:3], s32 offset:204
 ; ALIGNED-NEXT:    buffer_store_dword v101, off, s[0:3], s32 offset:196
 ; ALIGNED-NEXT:    buffer_store_dword v100, off, s[0:3], s32 offset:192
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v102 offset:148
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v71 offset:156
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v71, 24, v28
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v113, 24, v31
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v103 offset:152
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v103 offset:153
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v103, 8, v28
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v97, 8, v31
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v81 offset:152
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v81, 24, v29
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v114 offset:150
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v114, 8, v29
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v80 offset:154
+; ALIGNED-NEXT:    s_waitcnt vmcnt(5)
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v80, 24, v26
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v102 offset:148
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v102 offset:149
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v102, 8, v26
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v67 offset:148
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v67, 24, v27
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v70 offset:146
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v70, 8, v27
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v101 offset:144
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v101 offset:145
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v55 offset:144
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v87 offset:142
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v100 offset:140
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v100 offset:141
-; ALIGNED-NEXT:    s_waitcnt vmcnt(6)
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v100, 24, v29
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v101, 8, v29
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v102, 24, v28
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v54, 24, v30
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v53, 8, v30
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v115, 24, v31
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v52, 8, v31
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v103, 8, v28
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v68 offset:152
-; ALIGNED-NEXT:    s_waitcnt vmcnt(5)
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v68, 24, v26
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v69 offset:150
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v69, 8, v26
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v70 offset:156
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v70, 24, v27
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v71 offset:154
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v71, 8, v27
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v84 offset:148
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v85 offset:146
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v86 offset:144
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v87 offset:142
 ; ALIGNED-NEXT:    buffer_store_dword v38, off, s[0:3], s32 offset:216
 ; ALIGNED-NEXT:    buffer_store_dword v39, off, s[0:3], s32 offset:220
 ; ALIGNED-NEXT:    buffer_store_dword v37, off, s[0:3], s32 offset:212
 ; ALIGNED-NEXT:    buffer_store_dword v36, off, s[0:3], s32 offset:208
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v38 offset:132
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v66 offset:136
+; ALIGNED-NEXT:    s_waitcnt vmcnt(4)
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v66, 24, v22
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v86 offset:134
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v69 offset:140
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v39 offset:136
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v39 offset:137
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v54 offset:138
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v38 offset:132
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v38 offset:133
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v85 offset:132
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v115 offset:130
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v37 offset:128
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v37 offset:129
+; ALIGNED-NEXT:    s_waitcnt vmcnt(3)
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v37, 24, v18
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v68 offset:128
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v84 offset:126
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v36 offset:124
 ; ALIGNED-NEXT:    flat_store_byte v[0:1], v36 offset:128
-; ALIGNED-NEXT:    s_waitcnt vmcnt(4)
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v36, 24, v22
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v64 offset:136
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v65 offset:134
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v66 offset:140
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v67 offset:138
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v112 offset:132
-; ALIGNED-NEXT:    s_waitcnt vmcnt(3)
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v112, 24, v18
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v113 offset:130
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v114 offset:128
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v55 offset:126
 ; ALIGNED-NEXT:    buffer_store_dword v34, off, s[0:3], s32 offset:40
 ; ALIGNED-NEXT:    buffer_store_dword v35, off, s[0:3], s32 offset:44
 ; ALIGNED-NEXT:    buffer_store_dword v33, off, s[0:3], s32 offset:36
 ; ALIGNED-NEXT:    buffer_store_dword v32, off, s[0:3], s32 offset:32
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v34 offset:116
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v65 offset:120
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v53 offset:118
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v98 offset:124
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v35 offset:120
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v35 offset:121
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v52 offset:122
+; ALIGNED-NEXT:    s_waitcnt vmcnt(2)
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v52, 24, v14
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v34 offset:116
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v34 offset:117
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v83 offset:116
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v99 offset:114
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v33 offset:112
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v33 offset:113
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v64 offset:112
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v82 offset:110
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v32 offset:108
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v32 offset:109
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v96 offset:120
-; ALIGNED-NEXT:    s_waitcnt vmcnt(2)
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v96, 24, v14
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v97 offset:118
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v98 offset:124
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v99 offset:122
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v80 offset:116
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v81 offset:114
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v82 offset:112
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v83 offset:110
 ; ALIGNED-NEXT:    buffer_store_dword v30, off, s[0:3], s32 offset:56
 ; ALIGNED-NEXT:    buffer_store_dword v31, off, s[0:3], s32 offset:60
 ; ALIGNED-NEXT:    buffer_store_dword v29, off, s[0:3], s32 offset:52
 ; ALIGNED-NEXT:    buffer_store_dword v28, off, s[0:3], s32 offset:48
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v30 offset:100
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v31 offset:104
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v31 offset:105
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v30 offset:101
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v96 offset:104
+; ALIGNED-NEXT:    s_waitcnt vmcnt(1)
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v96, 24, v10
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v29 offset:96
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v29 offset:97
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v28 offset:92
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v28 offset:93
 ; ALIGNED-NEXT:    s_waitcnt vmcnt(0)
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v28, 24, v10
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v100 offset:100
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v100, 24, v6
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v37, 8, v22
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v113, 8, v18
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v97, 8, v14
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v29, 8, v10
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v101 offset:98
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v101, 8, v6
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v84, 24, v25
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v38, 24, v23
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v114, 24, v19
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v98, 24, v15
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v30, 24, v11
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v102 offset:96
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v102, 24, v7
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v85, 8, v25
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v86, 24, v24
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v87, 8, v24
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v29, 24, v6
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v86, 8, v22
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v68, 8, v18
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v34, 8, v14
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v112 offset:102
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v112, 8, v10
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v71 offset:96
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v71, 8, v6
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v101, 24, v25
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v69, 24, v23
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v84, 24, v19
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v83, 24, v15
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v113 offset:108
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v113, 24, v11
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v103 offset:94
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v103, 24, v7
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v55, 8, v25
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v87, 24, v24
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v100, 8, v24
 ; ALIGNED-NEXT:    v_lshrrev_b32_e32 v39, 8, v23
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v64, 24, v21
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v65, 8, v21
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v66, 24, v20
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v67, 8, v20
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v55, 8, v19
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v32, 24, v17
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v33, 8, v17
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v34, 24, v16
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v54, 24, v21
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v38, 8, v21
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v85, 24, v20
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v115, 8, v20
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v36, 8, v19
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v65, 24, v17
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v53, 8, v17
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v98, 24, v16
 ; ALIGNED-NEXT:    v_lshrrev_b32_e32 v35, 8, v16
 ; ALIGNED-NEXT:    v_lshrrev_b32_e32 v99, 8, v15
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v80, 24, v13
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v81, 8, v13
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v33, 24, v13
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v64, 8, v13
 ; ALIGNED-NEXT:    v_lshrrev_b32_e32 v82, 24, v12
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v83, 8, v12
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v32, 8, v12
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v31 offset:104
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v31 offset:105
 ; ALIGNED-NEXT:    v_lshrrev_b32_e32 v31, 8, v11
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v54 offset:104
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v54, 24, v9
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v53 offset:102
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v53, 8, v9
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v115 offset:108
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v115, 24, v8
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v52 offset:106
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v52, 8, v8
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v103 offset:94
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v103, 8, v7
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v97 offset:106
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v97, 24, v9
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v30 offset:100
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v30 offset:101
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v30, 8, v9
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v81 offset:100
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v81, 24, v8
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v114 offset:98
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v114, 8, v8
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v28 offset:92
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v28 offset:93
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v28, 8, v7
 ; ALIGNED-NEXT:    buffer_store_dword v26, off, s[0:3], s32 offset:8
 ; ALIGNED-NEXT:    buffer_store_dword v27, off, s[0:3], s32 offset:12
 ; ALIGNED-NEXT:    buffer_store_dword v25, off, s[0:3], s32 offset:4
 ; ALIGNED-NEXT:    buffer_store_dword v24, off, s[0:3], s32
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v68 offset:88
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v69 offset:86
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v70 offset:92
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v71 offset:90
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v71, 8, v4
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v26 offset:84
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v80 offset:88
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v102 offset:86
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v67 offset:92
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v27 offset:88
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v27 offset:89
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v27, 8, v4
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v26 offset:84
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v70 offset:90
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v26 offset:85
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v84 offset:84
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v101 offset:84
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v25 offset:80
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v85 offset:82
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v55 offset:82
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v25 offset:81
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v86 offset:80
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v87 offset:80
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v24 offset:76
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v87 offset:78
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v100 offset:78
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v24 offset:77
 ; ALIGNED-NEXT:    buffer_store_dword v22, off, s[0:3], s32 offset:24
 ; ALIGNED-NEXT:    buffer_store_dword v23, off, s[0:3], s32 offset:28
 ; ALIGNED-NEXT:    buffer_store_dword v21, off, s[0:3], s32 offset:20
 ; ALIGNED-NEXT:    buffer_store_dword v20, off, s[0:3], s32 offset:16
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v22 offset:68
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v36 offset:72
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v37 offset:70
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v66 offset:72
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v86 offset:70
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v23 offset:72
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v38 offset:76
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v69 offset:76
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v23 offset:73
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v39 offset:74
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v22 offset:69
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v64 offset:68
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v54 offset:68
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v21 offset:64
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v65 offset:66
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v38 offset:66
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v21 offset:65
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v66 offset:64
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v85 offset:64
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v20 offset:60
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v67 offset:62
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v115 offset:62
 ; ALIGNED-NEXT:    flat_store_byte v[0:1], v20 offset:64
 ; ALIGNED-NEXT:    buffer_store_dword v18, off, s[0:3], s32 offset:104
 ; ALIGNED-NEXT:    buffer_store_dword v19, off, s[0:3], s32 offset:108
 ; ALIGNED-NEXT:    buffer_store_dword v17, off, s[0:3], s32 offset:100
 ; ALIGNED-NEXT:    buffer_store_dword v16, off, s[0:3], s32 offset:96
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v18 offset:52
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v112 offset:56
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v113 offset:54
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v37 offset:56
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v68 offset:54
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v19 offset:56
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v114 offset:60
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v84 offset:60
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v19 offset:57
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v55 offset:58
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v36 offset:58
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v18 offset:53
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v32 offset:52
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v65 offset:52
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v17 offset:48
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v33 offset:50
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v53 offset:50
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v17 offset:49
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v34 offset:48
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v98 offset:48
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v16 offset:44
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v35 offset:46
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v16 offset:45
@@ -8925,67 +8927,67 @@ define void @memmove_p0_p4_sz2048(ptr addrspace(0) align 1 %dst, ptr addrspace(4
 ; ALIGNED-NEXT:    buffer_store_dword v13, off, s[0:3], s32 offset:116
 ; ALIGNED-NEXT:    buffer_store_dword v12, off, s[0:3], s32 offset:112
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v14 offset:36
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v96 offset:40
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v97 offset:38
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v52 offset:40
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v34 offset:38
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v15 offset:40
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v98 offset:44
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v83 offset:44
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v15 offset:41
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v99 offset:42
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v14 offset:37
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v80 offset:36
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v33 offset:36
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v13 offset:32
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v81 offset:34
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v64 offset:34
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v13 offset:33
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v82 offset:32
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v12 offset:28
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v83 offset:30
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v32 offset:30
 ; ALIGNED-NEXT:    flat_store_byte v[0:1], v12 offset:32
 ; ALIGNED-NEXT:    buffer_store_dword v10, off, s[0:3], s32 offset:72
 ; ALIGNED-NEXT:    buffer_store_dword v11, off, s[0:3], s32 offset:76
 ; ALIGNED-NEXT:    buffer_store_dword v9, off, s[0:3], s32 offset:68
 ; ALIGNED-NEXT:    buffer_store_dword v8, off, s[0:3], s32 offset:64
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v10 offset:20
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v28 offset:24
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v29 offset:22
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v96 offset:24
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v112 offset:22
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v11 offset:24
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v30 offset:28
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v113 offset:28
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v11 offset:25
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v31 offset:26
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v10 offset:21
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v54 offset:20
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v97 offset:20
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v9 offset:16
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v53 offset:18
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v30 offset:18
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v9 offset:17
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v115 offset:16
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v81 offset:16
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v8 offset:12
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v52 offset:14
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v114 offset:14
 ; ALIGNED-NEXT:    flat_store_byte v[0:1], v8 offset:16
 ; ALIGNED-NEXT:    buffer_store_dword v6, off, s[0:3], s32 offset:88
 ; ALIGNED-NEXT:    buffer_store_dword v7, off, s[0:3], s32 offset:92
 ; ALIGNED-NEXT:    buffer_store_dword v5, off, s[0:3], s32 offset:84
 ; ALIGNED-NEXT:    buffer_store_dword v4, off, s[0:3], s32 offset:80
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v6 offset:4
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v100 offset:8
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v101 offset:6
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v29 offset:8
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v71 offset:6
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v7 offset:8
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v102 offset:12
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v103 offset:12
 ; ALIGNED-NEXT:    flat_store_byte v[50:51], v7 offset:9
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v103 offset:10
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v28 offset:10
 ; ALIGNED-NEXT:    flat_store_byte v[0:1], v6 offset:8
 ; ALIGNED-NEXT:    flat_store_byte v[0:1], v5 offset:4
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[0:1], v4 offset:2
-; ALIGNED-NEXT:    flat_store_byte v[0:1], v71 offset:1
+; ALIGNED-NEXT:    flat_store_byte v[0:1], v27 offset:1
 ; ALIGNED-NEXT:    flat_store_byte v[0:1], v4
 ; ALIGNED-NEXT:    v_add_co_u32 v0, vcc_lo, v0, 0x100
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v68, 24, v5
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v80, 24, v5
 ; ALIGNED-NEXT:    v_add_co_ci_u32_e64 v1, null, 0, v1, vcc_lo
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v69, 8, v5
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v102, 8, v5
 ; ALIGNED-NEXT:    s_cmp_eq_u64 s[4:5], 0
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v70, 24, v4
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v68 offset:4
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v67, 24, v4
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v80 offset:4
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v5
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v69 offset:2
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v70
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v102 offset:2
+; ALIGNED-NEXT:    flat_store_byte v[50:51], v67
 ; ALIGNED-NEXT:    s_cbranch_scc0 .LBB7_2
 ; ALIGNED-NEXT:  .LBB7_3: ; %Flow
 ; ALIGNED-NEXT:    s_andn2_saveexec_b32 s6, s6
@@ -9012,11 +9014,11 @@ define void @memmove_p0_p4_sz2048(ptr addrspace(0) align 1 %dst, ptr addrspace(4
 ; ALIGNED-NEXT:    global_load_dwordx4 v[20:23], v[2:3], off offset:1856
 ; ALIGNED-NEXT:    global_load_dwordx4 v[16:19], v[2:3], off offset:1840
 ; ALIGNED-NEXT:    global_load_dwordx4 v[12:15], v[2:3], off offset:1824
-; ALIGNED-NEXT:    global_load_dwordx4 v[4:7], v[2:3], off offset:1792
 ; ALIGNED-NEXT:    global_load_dwordx4 v[8:11], v[2:3], off offset:1808
-; ALIGNED-NEXT:    v_add_co_u32 v48, vcc_lo, v0, 6
+; ALIGNED-NEXT:    global_load_dwordx4 v[4:7], v[2:3], off offset:1792
+; ALIGNED-NEXT:    v_add_co_u32 v48, vcc_lo, v0, 3
 ; ALIGNED-NEXT:    v_add_co_ci_u32_e64 v49, null, 0, v1, vcc_lo
-; ALIGNED-NEXT:    v_add_co_u32 v50, vcc_lo, v0, 3
+; ALIGNED-NEXT:    v_add_co_u32 v50, vcc_lo, v0, 6
 ; ALIGNED-NEXT:    v_add_co_ci_u32_e64 v51, null, 0, v1, vcc_lo
 ; ALIGNED-NEXT:    v_add_co_u32 v2, vcc_lo, v2, 0xffffff00
 ; ALIGNED-NEXT:    v_add_co_ci_u32_e64 v3, null, -1, v3, vcc_lo
@@ -9027,466 +9029,468 @@ define void @memmove_p0_p4_sz2048(ptr addrspace(0) align 1 %dst, ptr addrspace(4
 ; ALIGNED-NEXT:    buffer_store_dword v55, off, s[0:3], s32 offset:300
 ; ALIGNED-NEXT:    buffer_store_dword v53, off, s[0:3], s32 offset:292
 ; ALIGNED-NEXT:    buffer_store_dword v52, off, s[0:3], s32 offset:288
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v54 offset:244
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v55 offset:248
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v55 offset:249
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v54 offset:245
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v53 offset:240
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v53 offset:241
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v52 offset:236
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v52 offset:237
 ; ALIGNED-NEXT:    v_lshrrev_b32_e32 v112, 24, v54
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[50:51], v54 offset:244
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v54 offset:245
 ; ALIGNED-NEXT:    v_lshrrev_b32_e32 v54, 8, v54
 ; ALIGNED-NEXT:    v_lshrrev_b32_e32 v113, 24, v55
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[50:51], v55 offset:248
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v55 offset:249
 ; ALIGNED-NEXT:    v_lshrrev_b32_e32 v55, 8, v55
 ; ALIGNED-NEXT:    v_lshrrev_b32_e32 v114, 24, v53
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[50:51], v53 offset:240
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v53 offset:241
 ; ALIGNED-NEXT:    v_lshrrev_b32_e32 v53, 8, v53
 ; ALIGNED-NEXT:    v_lshrrev_b32_e32 v115, 24, v52
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[50:51], v52 offset:236
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v52 offset:237
 ; ALIGNED-NEXT:    v_lshrrev_b32_e32 v52, 8, v52
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v112 offset:248
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v112 offset:248
 ; ALIGNED-NEXT:    s_waitcnt vmcnt(14)
 ; ALIGNED-NEXT:    v_lshrrev_b32_e32 v112, 24, v66
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v54 offset:246
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v54 offset:246
 ; ALIGNED-NEXT:    v_lshrrev_b32_e32 v54, 8, v66
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v113 offset:252
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v113 offset:252
 ; ALIGNED-NEXT:    v_lshrrev_b32_e32 v113, 24, v67
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v55 offset:250
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v55 offset:250
 ; ALIGNED-NEXT:    v_lshrrev_b32_e32 v55, 8, v67
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v114 offset:244
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v114 offset:244
 ; ALIGNED-NEXT:    v_lshrrev_b32_e32 v114, 24, v65
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v53 offset:242
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v53 offset:242
 ; ALIGNED-NEXT:    v_lshrrev_b32_e32 v53, 8, v65
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v115 offset:240
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v115 offset:240
 ; ALIGNED-NEXT:    v_lshrrev_b32_e32 v115, 24, v64
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v52 offset:238
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v52 offset:238
 ; ALIGNED-NEXT:    v_lshrrev_b32_e32 v52, 8, v64
 ; ALIGNED-NEXT:    buffer_store_dword v66, off, s[0:3], s32 offset:312
 ; ALIGNED-NEXT:    buffer_store_dword v67, off, s[0:3], s32 offset:316
 ; ALIGNED-NEXT:    buffer_store_dword v65, off, s[0:3], s32 offset:308
 ; ALIGNED-NEXT:    buffer_store_dword v64, off, s[0:3], s32 offset:304
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v66 offset:228
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v67 offset:232
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v67 offset:233
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v66 offset:229
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v65 offset:224
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v65 offset:225
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v64 offset:220
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v64 offset:221
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v112 offset:232
 ; ALIGNED-NEXT:    s_waitcnt vmcnt(13)
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v64, 24, v70
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v65, 8, v70
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v66, 24, v71
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v112, 24, v70
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v54 offset:230
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v54, 8, v70
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v113 offset:236
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v113, 24, v71
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[50:51], v67 offset:232
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v67 offset:233
 ; ALIGNED-NEXT:    v_lshrrev_b32_e32 v67, 8, v71
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v112 offset:232
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v112, 24, v69
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v54 offset:230
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v54, 8, v69
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v113 offset:236
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v113, 24, v68
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v55 offset:234
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v55, 8, v68
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v114 offset:228
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v55 offset:234
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v55, 24, v69
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[50:51], v66 offset:228
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v66 offset:229
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v66, 8, v69
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v114 offset:228
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v114, 24, v68
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v53 offset:226
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v53, 8, v68
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[50:51], v65 offset:224
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v65 offset:225
 ; ALIGNED-NEXT:    s_waitcnt vmcnt(12)
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v114, 24, v82
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v53 offset:226
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v53, 8, v82
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v115 offset:224
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v115, 24, v83
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v52 offset:222
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v52, 8, v83
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v65, 24, v82
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v115 offset:224
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v115, 8, v82
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v52 offset:222
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v52, 24, v83
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[50:51], v64 offset:220
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v64 offset:221
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v64, 8, v83
 ; ALIGNED-NEXT:    buffer_store_dword v70, off, s[0:3], s32 offset:264
 ; ALIGNED-NEXT:    buffer_store_dword v71, off, s[0:3], s32 offset:268
 ; ALIGNED-NEXT:    buffer_store_dword v69, off, s[0:3], s32 offset:260
 ; ALIGNED-NEXT:    buffer_store_dword v68, off, s[0:3], s32 offset:256
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v70 offset:212
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v71 offset:216
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v71 offset:217
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v70 offset:213
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v69 offset:208
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v69 offset:209
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v68 offset:204
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v68 offset:205
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v68, 24, v81
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v69, 8, v81
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v70, 24, v80
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v112 offset:216
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v112, 24, v81
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v54 offset:214
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v54, 8, v81
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[50:51], v71 offset:216
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v71 offset:217
 ; ALIGNED-NEXT:    v_lshrrev_b32_e32 v71, 8, v80
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v64 offset:216
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v113 offset:220
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v113, 24, v80
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v67 offset:218
 ; ALIGNED-NEXT:    s_waitcnt vmcnt(11)
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v64, 24, v86
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v65 offset:214
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v65, 8, v86
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v66 offset:220
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v66, 24, v87
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v67 offset:218
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v67, 8, v87
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v112 offset:212
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v112, 24, v85
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v54 offset:210
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v54, 8, v85
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v113 offset:208
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v113, 24, v84
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v55 offset:206
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v55, 8, v84
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v67, 24, v86
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[50:51], v70 offset:212
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v70 offset:213
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v70, 8, v86
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v55 offset:212
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v55, 24, v87
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v66 offset:210
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v66, 8, v87
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[50:51], v69 offset:208
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v69 offset:209
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v69, 24, v85
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v114 offset:208
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v114, 8, v85
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v53 offset:206
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v53, 24, v84
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[50:51], v68 offset:204
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v68 offset:205
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v68, 8, v84
 ; ALIGNED-NEXT:    buffer_store_dword v82, off, s[0:3], s32 offset:280
 ; ALIGNED-NEXT:    buffer_store_dword v83, off, s[0:3], s32 offset:284
 ; ALIGNED-NEXT:    buffer_store_dword v81, off, s[0:3], s32 offset:276
 ; ALIGNED-NEXT:    buffer_store_dword v80, off, s[0:3], s32 offset:272
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v82 offset:196
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v83 offset:200
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v83 offset:201
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v82 offset:197
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v81 offset:192
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v81 offset:193
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v80 offset:188
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v80 offset:189
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v65 offset:200
 ; ALIGNED-NEXT:    s_waitcnt vmcnt(10)
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v80, 24, v98
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v81, 8, v98
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v82, 24, v99
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v65, 24, v98
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v115 offset:198
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v115, 8, v98
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v52 offset:204
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v52, 24, v99
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[50:51], v83 offset:200
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v83 offset:201
 ; ALIGNED-NEXT:    v_lshrrev_b32_e32 v83, 8, v99
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v114 offset:200
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v114, 24, v97
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v53 offset:198
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v53, 8, v97
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v115 offset:204
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v115, 24, v96
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v52 offset:202
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v52, 8, v96
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v68 offset:196
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v64 offset:202
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v64, 24, v97
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[50:51], v82 offset:196
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v82 offset:197
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v82, 8, v97
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v112 offset:196
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v112, 24, v96
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v54 offset:194
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v54, 8, v96
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v71 offset:190
 ; ALIGNED-NEXT:    s_waitcnt vmcnt(9)
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v68, 24, v102
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v69 offset:194
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v69, 8, v102
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v70 offset:192
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v70, 24, v103
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v71 offset:190
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v71, 8, v103
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v71, 24, v103
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[50:51], v81 offset:192
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v81 offset:193
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v81, 24, v102
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v113 offset:192
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v113, 8, v102
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[50:51], v80 offset:188
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v80 offset:189
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v80, 8, v103
 ; ALIGNED-NEXT:    buffer_store_dword v86, off, s[0:3], s32 offset:360
 ; ALIGNED-NEXT:    buffer_store_dword v87, off, s[0:3], s32 offset:364
 ; ALIGNED-NEXT:    buffer_store_dword v85, off, s[0:3], s32 offset:356
 ; ALIGNED-NEXT:    buffer_store_dword v84, off, s[0:3], s32 offset:352
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v86 offset:180
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v87 offset:184
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v87 offset:185
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v86 offset:181
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v85 offset:176
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v85 offset:177
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v84 offset:172
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v84 offset:173
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v84, 24, v101
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v85, 8, v101
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v86, 24, v100
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v67 offset:184
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v67, 24, v101
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v70 offset:182
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v70, 8, v101
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v55 offset:188
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v55, 24, v100
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[50:51], v87 offset:184
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v87 offset:185
 ; ALIGNED-NEXT:    v_lshrrev_b32_e32 v87, 8, v100
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v64 offset:184
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v66 offset:186
 ; ALIGNED-NEXT:    s_waitcnt vmcnt(8)
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v64, 24, v38
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v65 offset:182
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v65, 8, v38
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v66 offset:188
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v66, 24, v39
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v67 offset:186
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v67, 8, v39
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v112 offset:180
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v112, 24, v37
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v54 offset:178
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v54, 8, v37
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v113 offset:176
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v113, 24, v36
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v55 offset:174
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v55, 8, v36
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v66, 24, v38
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[50:51], v86 offset:180
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v86 offset:181
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v86, 8, v38
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v69 offset:180
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v69, 24, v39
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v114 offset:178
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v114, 8, v39
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[50:51], v85 offset:176
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v85 offset:177
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v85, 24, v37
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v53 offset:176
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v53, 8, v37
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v68 offset:174
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v68, 24, v36
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[50:51], v84 offset:172
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v84 offset:173
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v84, 8, v36
 ; ALIGNED-NEXT:    buffer_store_dword v98, off, s[0:3], s32 offset:376
 ; ALIGNED-NEXT:    buffer_store_dword v99, off, s[0:3], s32 offset:380
 ; ALIGNED-NEXT:    buffer_store_dword v97, off, s[0:3], s32 offset:372
 ; ALIGNED-NEXT:    buffer_store_dword v96, off, s[0:3], s32 offset:368
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v98 offset:164
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v99 offset:168
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v99 offset:169
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v98 offset:165
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v97 offset:160
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v97 offset:161
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v96 offset:156
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v96 offset:157
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[50:51], v99 offset:168
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v99 offset:169
 ; ALIGNED-NEXT:    s_waitcnt vmcnt(7)
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v96, 24, v34
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v97, 8, v34
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v98, 24, v35
 ; ALIGNED-NEXT:    v_lshrrev_b32_e32 v99, 8, v35
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v80 offset:168
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v80, 24, v33
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v81 offset:166
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v81, 8, v33
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v82 offset:172
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v82, 24, v32
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v83 offset:170
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v83, 8, v32
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v114 offset:164
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v53 offset:162
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v115 offset:160
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v52 offset:158
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v65 offset:168
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v65, 24, v34
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v115 offset:166
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v115, 8, v34
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v52 offset:172
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v52, 24, v35
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v83 offset:170
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v83, 24, v33
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[50:51], v98 offset:164
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v98 offset:165
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v98, 8, v33
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v64 offset:164
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v64, 24, v32
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v82 offset:162
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v82, 8, v32
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[50:51], v97 offset:160
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v97 offset:161
+; ALIGNED-NEXT:    s_waitcnt vmcnt(6)
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v97, 24, v30
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v112 offset:160
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v112, 8, v30
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v54 offset:158
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[50:51], v96 offset:156
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v96 offset:157
 ; ALIGNED-NEXT:    buffer_store_dword v102, off, s[0:3], s32 offset:328
 ; ALIGNED-NEXT:    buffer_store_dword v103, off, s[0:3], s32 offset:332
 ; ALIGNED-NEXT:    buffer_store_dword v101, off, s[0:3], s32 offset:324
 ; ALIGNED-NEXT:    buffer_store_dword v100, off, s[0:3], s32 offset:320
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v102 offset:148
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v103 offset:152
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v103 offset:153
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v102 offset:149
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v101 offset:144
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v101 offset:145
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v100 offset:140
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v100 offset:141
-; ALIGNED-NEXT:    s_waitcnt vmcnt(6)
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v100, 24, v29
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v101, 8, v29
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v102, 24, v28
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v114, 24, v30
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v53, 8, v30
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v115, 24, v31
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v52, 8, v31
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v71 offset:156
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v71, 24, v28
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v54, 24, v31
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[50:51], v103 offset:152
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v103 offset:153
 ; ALIGNED-NEXT:    v_lshrrev_b32_e32 v103, 8, v28
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v68 offset:152
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v96, 8, v31
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v81 offset:152
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v81, 24, v29
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v113 offset:150
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v113, 8, v29
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v80 offset:154
 ; ALIGNED-NEXT:    s_waitcnt vmcnt(5)
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v68, 24, v26
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v69 offset:150
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v70 offset:156
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v71 offset:154
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v84 offset:148
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v85 offset:146
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v86 offset:144
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v87 offset:142
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v80, 24, v26
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[50:51], v102 offset:148
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v102 offset:149
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v102, 8, v26
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v67 offset:148
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v67, 24, v27
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v70 offset:146
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v70, 8, v27
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[50:51], v101 offset:144
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v101 offset:145
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v55 offset:144
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v87 offset:142
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[50:51], v100 offset:140
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v100 offset:141
 ; ALIGNED-NEXT:    buffer_store_dword v38, off, s[0:3], s32 offset:344
 ; ALIGNED-NEXT:    buffer_store_dword v39, off, s[0:3], s32 offset:348
 ; ALIGNED-NEXT:    buffer_store_dword v37, off, s[0:3], s32 offset:340
 ; ALIGNED-NEXT:    buffer_store_dword v36, off, s[0:3], s32 offset:336
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v38 offset:132
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v39 offset:136
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v39 offset:137
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v38 offset:133
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v37 offset:128
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v37 offset:129
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v36 offset:124
-; ALIGNED-NEXT:    flat_store_byte v[0:1], v36 offset:128
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v64 offset:136
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v65 offset:134
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v66 offset:140
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v67 offset:138
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v112 offset:132
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v66 offset:136
+; ALIGNED-NEXT:    s_waitcnt vmcnt(4)
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v66, 24, v22
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v86 offset:134
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v69 offset:140
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[50:51], v39 offset:136
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v39 offset:137
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v114 offset:138
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[50:51], v38 offset:132
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v38 offset:133
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v85 offset:132
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v53 offset:130
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[50:51], v37 offset:128
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v37 offset:129
 ; ALIGNED-NEXT:    s_waitcnt vmcnt(3)
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v112, 24, v18
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v54 offset:130
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v113 offset:128
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v55 offset:126
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v37, 24, v18
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v68 offset:128
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v84 offset:126
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[50:51], v36 offset:124
+; ALIGNED-NEXT:    flat_store_byte v[0:1], v36 offset:128
 ; ALIGNED-NEXT:    buffer_store_dword v34, off, s[0:3], s32 offset:424
 ; ALIGNED-NEXT:    buffer_store_dword v35, off, s[0:3], s32 offset:428
 ; ALIGNED-NEXT:    buffer_store_dword v33, off, s[0:3], s32 offset:420
 ; ALIGNED-NEXT:    buffer_store_dword v32, off, s[0:3], s32 offset:416
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v96 offset:120
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v99 offset:122
 ; ALIGNED-NEXT:    s_waitcnt vmcnt(2)
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v96, 24, v14
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v69, 8, v26
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v54, 8, v18
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v34 offset:116
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v35 offset:120
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v35 offset:121
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v34 offset:117
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v33 offset:112
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v33 offset:113
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v32 offset:108
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v32 offset:109
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v97 offset:118
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v98 offset:124
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v99 offset:122
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v80 offset:116
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v81 offset:114
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v82 offset:112
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v83 offset:110
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v99, 24, v14
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v86, 8, v22
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v68, 8, v18
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v65 offset:120
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v115 offset:118
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v52 offset:124
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[50:51], v35 offset:120
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v35 offset:121
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[50:51], v34 offset:116
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v34 offset:117
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v83 offset:116
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v98 offset:114
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[50:51], v33 offset:112
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v33 offset:113
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v64 offset:112
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v82 offset:110
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[50:51], v32 offset:108
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v32 offset:109
 ; ALIGNED-NEXT:    buffer_store_dword v30, off, s[0:3], s32 offset:440
 ; ALIGNED-NEXT:    buffer_store_dword v31, off, s[0:3], s32 offset:444
 ; ALIGNED-NEXT:    buffer_store_dword v29, off, s[0:3], s32 offset:436
 ; ALIGNED-NEXT:    buffer_store_dword v28, off, s[0:3], s32 offset:432
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v30 offset:100
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v31 offset:104
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v31 offset:105
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v30 offset:101
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v29 offset:96
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v29 offset:97
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v28 offset:92
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v28 offset:93
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v97 offset:104
+; ALIGNED-NEXT:    s_waitcnt vmcnt(1)
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v97, 24, v10
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[50:51], v29 offset:96
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v29 offset:97
 ; ALIGNED-NEXT:    s_waitcnt vmcnt(0)
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v28, 24, v10
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v100 offset:100
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v100, 24, v6
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v70, 24, v27
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v113, 24, v19
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v97, 8, v14
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v29, 8, v10
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v101 offset:98
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v101, 8, v6
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v71, 8, v27
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v84, 24, v25
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v98, 24, v15
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v30, 24, v11
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v102 offset:96
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v102, 24, v7
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v85, 8, v25
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v86, 24, v24
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v87, 8, v24
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v36, 24, v22
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v37, 8, v22
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v38, 24, v23
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v29, 24, v6
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v69, 24, v23
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v84, 24, v19
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v34, 8, v14
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v112 offset:102
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v112, 8, v10
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v71 offset:96
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v71, 8, v6
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v101, 24, v25
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v55, 8, v25
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v83, 24, v15
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v54 offset:108
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v54, 24, v11
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v103 offset:94
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v103, 24, v7
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v87, 24, v24
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v100, 8, v24
 ; ALIGNED-NEXT:    v_lshrrev_b32_e32 v39, 8, v23
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v64, 24, v21
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v65, 8, v21
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v66, 24, v20
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v67, 8, v20
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v55, 8, v19
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v32, 24, v17
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v33, 8, v17
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v34, 24, v16
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v114, 24, v21
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v38, 8, v21
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v85, 24, v20
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v53, 8, v20
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v36, 8, v19
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v65, 24, v17
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v115, 8, v17
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v52, 24, v16
 ; ALIGNED-NEXT:    v_lshrrev_b32_e32 v35, 8, v16
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v99, 8, v15
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v80, 24, v12
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v81, 8, v12
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v98, 8, v15
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v33, 24, v12
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v64, 8, v12
 ; ALIGNED-NEXT:    v_lshrrev_b32_e32 v82, 24, v13
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v83, 8, v13
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v32, 8, v13
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[50:51], v31 offset:104
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v31 offset:105
 ; ALIGNED-NEXT:    v_lshrrev_b32_e32 v31, 8, v11
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v114 offset:104
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v114, 24, v9
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v53 offset:102
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v53, 8, v9
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v115 offset:108
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v115, 24, v8
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v52 offset:106
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v52, 8, v8
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v103 offset:94
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v103, 8, v7
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v96 offset:106
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v96, 24, v9
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[50:51], v30 offset:100
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v30 offset:101
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v30, 8, v9
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v81 offset:100
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v81, 24, v8
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v113 offset:98
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v113, 8, v8
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[50:51], v28 offset:92
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v28 offset:93
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v28, 8, v7
 ; ALIGNED-NEXT:    buffer_store_dword v26, off, s[0:3], s32 offset:392
 ; ALIGNED-NEXT:    buffer_store_dword v27, off, s[0:3], s32 offset:396
 ; ALIGNED-NEXT:    buffer_store_dword v25, off, s[0:3], s32 offset:388
 ; ALIGNED-NEXT:    buffer_store_dword v24, off, s[0:3], s32 offset:384
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v26 offset:84
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v27 offset:88
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v27 offset:89
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v26 offset:85
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v25 offset:80
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v25 offset:81
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v24 offset:76
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v24 offset:77
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v80 offset:88
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v102 offset:86
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v67 offset:92
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[50:51], v27 offset:88
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v27 offset:89
 ; ALIGNED-NEXT:    v_lshrrev_b32_e32 v27, 8, v4
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v68 offset:88
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v69 offset:86
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v70 offset:92
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v71 offset:90
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v84 offset:84
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v85 offset:82
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v86 offset:80
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v87 offset:78
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v70 offset:90
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[50:51], v26 offset:84
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v26 offset:85
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v101 offset:84
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v55 offset:82
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[50:51], v25 offset:80
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v25 offset:81
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v87 offset:80
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v100 offset:78
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[50:51], v24 offset:76
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v24 offset:77
 ; ALIGNED-NEXT:    buffer_store_dword v22, off, s[0:3], s32 offset:408
 ; ALIGNED-NEXT:    buffer_store_dword v23, off, s[0:3], s32 offset:412
 ; ALIGNED-NEXT:    buffer_store_dword v21, off, s[0:3], s32 offset:404
 ; ALIGNED-NEXT:    buffer_store_dword v20, off, s[0:3], s32 offset:400
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v22 offset:68
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v23 offset:72
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v23 offset:73
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v22 offset:69
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v21 offset:64
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v21 offset:65
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v20 offset:60
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v66 offset:72
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v86 offset:70
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v69 offset:76
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[50:51], v23 offset:72
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v23 offset:73
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v39 offset:74
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[50:51], v22 offset:68
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v22 offset:69
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v114 offset:68
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v38 offset:66
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[50:51], v21 offset:64
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v21 offset:65
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v85 offset:64
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v53 offset:62
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[50:51], v20 offset:60
 ; ALIGNED-NEXT:    flat_store_byte v[0:1], v20 offset:64
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v36 offset:72
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v37 offset:70
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v38 offset:76
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v39 offset:74
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v64 offset:68
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v65 offset:66
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v66 offset:64
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v67 offset:62
 ; ALIGNED-NEXT:    buffer_store_dword v18, off, s[0:3], s32 offset:488
 ; ALIGNED-NEXT:    buffer_store_dword v19, off, s[0:3], s32 offset:492
 ; ALIGNED-NEXT:    buffer_store_dword v17, off, s[0:3], s32 offset:484
 ; ALIGNED-NEXT:    buffer_store_dword v16, off, s[0:3], s32 offset:480
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v112 offset:56
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v54 offset:54
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v113 offset:60
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v18 offset:52
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v19 offset:56
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v19 offset:57
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v55 offset:58
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v18 offset:53
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v32 offset:52
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v17 offset:48
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v33 offset:50
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v17 offset:49
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v34 offset:48
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v16 offset:44
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v35 offset:46
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v16 offset:45
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v37 offset:56
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v68 offset:54
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v84 offset:60
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[50:51], v18 offset:52
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[50:51], v19 offset:56
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v19 offset:57
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v36 offset:58
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v18 offset:53
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v65 offset:52
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[50:51], v17 offset:48
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v115 offset:50
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v17 offset:49
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v52 offset:48
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[50:51], v16 offset:44
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v35 offset:46
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v16 offset:45
 ; ALIGNED-NEXT:    buffer_store_dword v15, off, s[0:3], s32 offset:508
 ; ALIGNED-NEXT:    buffer_store_dword v14, off, s[0:3], s32 offset:504
 ; ALIGNED-NEXT:    buffer_store_dword v13, off, s[0:3], s32 offset:500
 ; ALIGNED-NEXT:    buffer_store_dword v12, off, s[0:3], s32 offset:496
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v96 offset:40
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v14 offset:36
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v97 offset:38
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v14 offset:37
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v98 offset:44
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v15 offset:40
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v99 offset:42
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v15 offset:41
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v80 offset:32
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v12 offset:28
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v81 offset:30
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v99 offset:40
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[50:51], v14 offset:36
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v34 offset:38
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v14 offset:37
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v83 offset:44
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[50:51], v15 offset:40
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v98 offset:42
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v15 offset:41
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v33 offset:32
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[50:51], v12 offset:28
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v64 offset:30
 ; ALIGNED-NEXT:    flat_store_byte v[0:1], v12 offset:32
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v82 offset:36
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v13 offset:32
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v83 offset:34
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v13 offset:33
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v82 offset:36
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[50:51], v13 offset:32
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v32 offset:34
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v13 offset:33
 ; ALIGNED-NEXT:    buffer_store_dword v10, off, s[0:3], s32 offset:456
 ; ALIGNED-NEXT:    buffer_store_dword v11, off, s[0:3], s32 offset:460
 ; ALIGNED-NEXT:    buffer_store_dword v9, off, s[0:3], s32 offset:452
 ; ALIGNED-NEXT:    buffer_store_dword v8, off, s[0:3], s32 offset:448
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v10 offset:20
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v28 offset:24
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v29 offset:22
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v11 offset:24
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v30 offset:28
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v11 offset:25
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v31 offset:26
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v10 offset:21
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v114 offset:20
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v9 offset:16
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v53 offset:18
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v9 offset:17
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v115 offset:16
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v8 offset:12
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v52 offset:14
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[50:51], v10 offset:20
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v97 offset:24
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v112 offset:22
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[50:51], v11 offset:24
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v54 offset:28
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v11 offset:25
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v31 offset:26
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v10 offset:21
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v96 offset:20
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[50:51], v9 offset:16
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v30 offset:18
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v9 offset:17
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v81 offset:16
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[50:51], v8 offset:12
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v113 offset:14
 ; ALIGNED-NEXT:    flat_store_byte v[0:1], v8 offset:16
 ; ALIGNED-NEXT:    buffer_store_dword v6, off, s[0:3], s32 offset:472
 ; ALIGNED-NEXT:    buffer_store_dword v7, off, s[0:3], s32 offset:476
 ; ALIGNED-NEXT:    buffer_store_dword v5, off, s[0:3], s32 offset:468
 ; ALIGNED-NEXT:    buffer_store_dword v4, off, s[0:3], s32 offset:464
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v6 offset:4
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v100 offset:8
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v101 offset:6
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v7 offset:8
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v102 offset:12
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v7 offset:9
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v103 offset:10
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[50:51], v6 offset:4
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v29 offset:8
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v71 offset:6
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[50:51], v7 offset:8
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v103 offset:12
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v7 offset:9
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v28 offset:10
 ; ALIGNED-NEXT:    flat_store_byte v[0:1], v6 offset:8
 ; ALIGNED-NEXT:    flat_store_byte v[0:1], v5 offset:4
 ; ALIGNED-NEXT:    flat_store_byte_d16_hi v[0:1], v4 offset:2
 ; ALIGNED-NEXT:    flat_store_byte v[0:1], v27 offset:1
 ; ALIGNED-NEXT:    flat_store_byte v[0:1], v4
 ; ALIGNED-NEXT:    v_add_co_u32 v0, vcc_lo, v0, 0xffffff00
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v24, 24, v5
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v80, 24, v5
 ; ALIGNED-NEXT:    v_add_co_ci_u32_e64 v1, null, -1, v1, vcc_lo
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v25, 8, v5
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v102, 8, v5
 ; ALIGNED-NEXT:    s_cmp_eq_u64 s[4:5], 0
-; ALIGNED-NEXT:    v_lshrrev_b32_e32 v26, 24, v4
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v24 offset:4
-; ALIGNED-NEXT:    flat_store_byte_d16_hi v[48:49], v5
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v25 offset:2
-; ALIGNED-NEXT:    flat_store_byte v[50:51], v26
+; ALIGNED-NEXT:    v_lshrrev_b32_e32 v67, 24, v4
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v80 offset:4
+; ALIGNED-NEXT:    flat_store_byte_d16_hi v[50:51], v5
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v102 offset:2
+; ALIGNED-NEXT:    flat_store_byte v[48:49], v67
 ; ALIGNED-NEXT:    s_cbranch_scc0 .LBB7_5
 ; ALIGNED-NEXT:  .LBB7_6: ; %Flow14
 ; ALIGNED-NEXT:    s_or_b32 exec_lo, exec_lo, s6
@@ -12549,22 +12553,22 @@ define void @memmove_p0_p5_sz2048(ptr addrspace(0) align 1 %dst, ptr addrspace(5
 ; CHECK-NEXT:    buffer_load_dword v50, v2, s[0:3], 0 offen offset:1960
 ; CHECK-NEXT:    buffer_load_dword v49, v2, s[0:3], 0 offen offset:1956
 ; CHECK-NEXT:    buffer_load_dword v48, v2, s[0:3], 0 offen offset:1952
-; CHECK-NEXT:    buffer_load_dword v67, v2, s[0:3], 0 offen offset:1948
-; CHECK-NEXT:    buffer_load_dword v66, v2, s[0:3], 0 offen offset:1944
-; CHECK-NEXT:    buffer_load_dword v65, v2, s[0:3], 0 offen offset:1940
-; CHECK-NEXT:    buffer_load_dword v64, v2, s[0:3], 0 offen offset:1936
-; CHECK-NEXT:    buffer_load_dword v71, v2, s[0:3], 0 offen offset:1932
-; CHECK-NEXT:    buffer_load_dword v70, v2, s[0:3], 0 offen offset:1928
-; CHECK-NEXT:    buffer_load_dword v69, v2, s[0:3], 0 offen offset:1924
-; CHECK-NEXT:    buffer_load_dword v68, v2, s[0:3], 0 offen offset:1920
-; CHECK-NEXT:    buffer_load_dword v83, v2, s[0:3], 0 offen offset:1916
-; CHECK-NEXT:    buffer_load_dword v82, v2, s[0:3], 0 offen offset:1912
-; CHECK-NEXT:    buffer_load_dword v81, v2, s[0:3], 0 offen offset:1908
-; CHECK-NEXT:    buffer_load_dword v80, v2, s[0:3], 0 offen offset:1904
-; CHECK-NEXT:    buffer_load_dword v87, v2, s[0:3], 0 offen offset:1900
-; CHECK-NEXT:    buffer_load_dword v86, v2, s[0:3], 0 offen offset:1896
-; CHECK-NEXT:    buffer_load_dword v85, v2, s[0:3], 0 offen offset:1892
-; CHECK-NEXT:    buffer_load_dword v84, v2, s[0:3], 0 offen offset:1888
+; CHECK-NEXT:    buffer_load_dword v67, v2, s[0:3], 0 offen offset:1932
+; CHECK-NEXT:    buffer_load_dword v71, v2, s[0:3], 0 offen offset:1948
+; CHECK-NEXT:    buffer_load_dword v70, v2, s[0:3], 0 offen offset:1944
+; CHECK-NEXT:    buffer_load_dword v69, v2, s[0:3], 0 offen offset:1940
+; CHECK-NEXT:    buffer_load_dword v68, v2, s[0:3], 0 offen offset:1936
+; CHECK-NEXT:    buffer_load_dword v66, v2, s[0:3], 0 offen offset:1928
+; CHECK-NEXT:    buffer_load_dword v65, v2, s[0:3], 0 offen offset:1924
+; CHECK-NEXT:    buffer_load_dword v64, v2, s[0:3], 0 offen offset:1920
+; CHECK-NEXT:    buffer_load_dword v83, v2, s[0:3], 0 offen offset:1900
+; CHECK-NEXT:    buffer_load_dword v87, v2, s[0:3], 0 offen offset:1916
+; CHECK-NEXT:    buffer_load_dword v86, v2, s[0:3], 0 offen offset:1912
+; CHECK-NEXT:    buffer_load_dword v85, v2, s[0:3], 0 offen offset:1908
+; CHECK-NEXT:    buffer_load_dword v84, v2, s[0:3], 0 offen offset:1904
+; CHECK-NEXT:    buffer_load_dword v82, v2, s[0:3], 0 offen offset:1896
+; CHECK-NEXT:    buffer_load_dword v81, v2, s[0:3], 0 offen offset:1892
+; CHECK-NEXT:    buffer_load_dword v80, v2, s[0:3], 0 offen offset:1888
 ; CHECK-NEXT:    buffer_load_dword v96, v2, s[0:3], 0 offen offset:1840
 ; CHECK-NEXT:    buffer_load_dword v97, v2, s[0:3], 0 offen offset:1844
 ; CHECK-NEXT:    buffer_load_dword v98, v2, s[0:3], 0 offen offset:1848
@@ -12586,10 +12590,10 @@ define void @memmove_p0_p5_sz2048(ptr addrspace(0) align 1 %dst, ptr addrspace(5
 ; CHECK-NEXT:    flat_store_dwordx4 v[100:101], v[52:55] offset:128
 ; CHECK-NEXT:    s_waitcnt vmcnt(20)
 ; CHECK-NEXT:    flat_store_dwordx4 v[100:101], v[48:51] offset:112
-; CHECK-NEXT:    s_waitcnt vmcnt(16)
-; CHECK-NEXT:    flat_store_dwordx4 v[100:101], v[64:67] offset:96
+; CHECK-NEXT:    s_waitcnt vmcnt(15)
+; CHECK-NEXT:    flat_store_dwordx4 v[100:101], v[68:71] offset:96
 ; CHECK-NEXT:    s_waitcnt vmcnt(12)
-; CHECK-NEXT:    flat_store_dwordx4 v[0:1], v[68:71] offset:128
+; CHECK-NEXT:    flat_store_dwordx4 v[0:1], v[64:67] offset:128
 ; CHECK-NEXT:    flat_store_dwordx4 v[0:1], v[15:18] offset:64
 ; CHECK-NEXT:    flat_store_dwordx4 v[0:1], v[11:14] offset:32
 ; CHECK-NEXT:    flat_store_dwordx4 v[0:1], v[7:10] offset:16
@@ -12597,10 +12601,10 @@ define void @memmove_p0_p5_sz2048(ptr addrspace(0) align 1 %dst, ptr addrspace(5
 ; CHECK-NEXT:    v_add_co_u32 v0, vcc_lo, v0, 0xffffff00
 ; CHECK-NEXT:    v_add_co_ci_u32_e64 v1, null, -1, v1, vcc_lo
 ; CHECK-NEXT:    s_cmp_eq_u64 s[4:5], 0
-; CHECK-NEXT:    s_waitcnt vmcnt(8)
-; CHECK-NEXT:    flat_store_dwordx4 v[100:101], v[80:83] offset:64
+; CHECK-NEXT:    s_waitcnt vmcnt(7)
+; CHECK-NEXT:    flat_store_dwordx4 v[100:101], v[84:87] offset:64
 ; CHECK-NEXT:    s_waitcnt vmcnt(4)
-; CHECK-NEXT:    flat_store_dwordx4 v[100:101], v[84:87] offset:48
+; CHECK-NEXT:    flat_store_dwordx4 v[100:101], v[80:83] offset:48
 ; CHECK-NEXT:    flat_store_dwordx4 v[100:101], v[19:22] offset:32
 ; CHECK-NEXT:    s_waitcnt vmcnt(0)
 ; CHECK-NEXT:    flat_store_dwordx4 v[100:101], v[96:99]

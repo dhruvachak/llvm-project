@@ -262,30 +262,30 @@ define amdgpu_kernel void @single_exit_copy(
 ; CHECK-NEXT:    v_mov_b32_e32 v234, 0
 ; CHECK-NEXT:    v_mov_b32_e32 v233, 0
 ; CHECK-NEXT:    v_mov_b32_e32 v232, 0
-; CHECK-NEXT:    v_mov_b32_e32 v239, 0
-; CHECK-NEXT:    v_mov_b32_e32 v238, 0
-; CHECK-NEXT:    v_mov_b32_e32 v237, 0
-; CHECK-NEXT:    v_mov_b32_e32 v236, 0
-; CHECK-NEXT:    v_mov_b32_e32 v247, 0
-; CHECK-NEXT:    v_mov_b32_e32 v246, 0
-; CHECK-NEXT:    v_mov_b32_e32 v245, 0
-; CHECK-NEXT:    v_mov_b32_e32 v244, 0
 ; CHECK-NEXT:    v_mov_b32_e32 v243, 0
 ; CHECK-NEXT:    v_mov_b32_e32 v242, 0
 ; CHECK-NEXT:    v_mov_b32_e32 v241, 0
 ; CHECK-NEXT:    v_mov_b32_e32 v240, 0
+; CHECK-NEXT:    v_mov_b32_e32 v247, 0
+; CHECK-NEXT:    v_mov_b32_e32 v246, 0
+; CHECK-NEXT:    v_mov_b32_e32 v245, 0
+; CHECK-NEXT:    v_mov_b32_e32 v244, 0
+; CHECK-NEXT:    v_mov_b32_e32 v239, 0
+; CHECK-NEXT:    v_mov_b32_e32 v238, 0
+; CHECK-NEXT:    v_mov_b32_e32 v237, 0
+; CHECK-NEXT:    v_mov_b32_e32 v236, 0
 ; CHECK-NEXT:    v_mov_b32_e32 v251, 0
 ; CHECK-NEXT:    v_mov_b32_e32 v250, 0
 ; CHECK-NEXT:    v_mov_b32_e32 v249, 0
 ; CHECK-NEXT:    v_mov_b32_e32 v248, 0
-; CHECK-NEXT:    v_mov_b32_e32 v255, 0
-; CHECK-NEXT:    v_mov_b32_e32 v254, 0
-; CHECK-NEXT:    v_mov_b32_e32 v253, 0
-; CHECK-NEXT:    v_mov_b32_e32 v252, 0
 ; CHECK-NEXT:    v_accvgpr_write_b32 a0, 0
 ; CHECK-NEXT:    v_accvgpr_write_b32 a1, 0
 ; CHECK-NEXT:    v_accvgpr_write_b32 a2, 0
 ; CHECK-NEXT:    v_accvgpr_write_b32 a3, 0
+; CHECK-NEXT:    v_mov_b32_e32 v255, 0
+; CHECK-NEXT:    v_mov_b32_e32 v254, 0
+; CHECK-NEXT:    v_mov_b32_e32 v253, 0
+; CHECK-NEXT:    v_mov_b32_e32 v252, 0
 ; CHECK-NEXT:    .loc 1 1 0 prologue_end ; test:1:0
 ; CHECK-NEXT:    s_waitcnt lgkmcnt(0)
 ; CHECK-NEXT:    v_accvgpr_write_b32 a4, s8
@@ -314,12 +314,12 @@ define amdgpu_kernel void @single_exit_copy(
 ; CHECK-NEXT:    v_mfma_f32_16x16x32_f16 a[0:3], a[4:7], a[8:11], a[0:3]
 ; CHECK-NEXT:    v_add_f32_e64 v232, v232, v232
 ; CHECK-NEXT:    v_add_f32_e64 v233, v233, v233
-; CHECK-NEXT:    v_pk_add_f32 v[238:239], v[238:239], v[238:239]
-; CHECK-NEXT:    v_pk_add_f32 v[236:237], v[236:237], v[236:237]
-; CHECK-NEXT:    v_pk_add_f32 v[246:247], v[246:247], v[246:247]
-; CHECK-NEXT:    v_pk_add_f32 v[244:245], v[244:245], v[244:245]
 ; CHECK-NEXT:    v_pk_add_f32 v[242:243], v[242:243], v[242:243]
 ; CHECK-NEXT:    v_pk_add_f32 v[240:241], v[240:241], v[240:241]
+; CHECK-NEXT:    v_pk_add_f32 v[246:247], v[246:247], v[246:247]
+; CHECK-NEXT:    v_pk_add_f32 v[244:245], v[244:245], v[244:245]
+; CHECK-NEXT:    v_pk_add_f32 v[238:239], v[238:239], v[238:239]
+; CHECK-NEXT:    v_pk_add_f32 v[236:237], v[236:237], v[236:237]
 ; CHECK-NEXT:    v_pk_add_f32 v[250:251], v[250:251], v[250:251]
 ; CHECK-NEXT:    v_pk_add_f32 v[248:249], v[248:249], v[248:249]
 ; CHECK-NEXT:    v_pk_add_f32 v[254:255], v[254:255], v[254:255]
@@ -440,48 +440,45 @@ define amdgpu_kernel void @single_exit_copy(
 ; CHECK-NEXT:    s_cbranch_scc1 .LBB0_1
 ; CHECK-NEXT:  ; %bb.2: ; %exit
 ; CHECK-NEXT:    s_load_dwordx2 s[0:1], s[4:5], 0x28
-; CHECK-NEXT:    v_accvgpr_write_b32 a11, v3
-; CHECK-NEXT:    v_accvgpr_write_b32 a10, v2
-; CHECK-NEXT:    v_accvgpr_write_b32 a9, v1
-; CHECK-NEXT:    v_accvgpr_write_b32 a8, v0
+; CHECK-NEXT:    v_accvgpr_write_b32 a7, v3
+; CHECK-NEXT:    v_accvgpr_write_b32 a6, v2
+; CHECK-NEXT:    v_accvgpr_write_b32 a5, v1
+; CHECK-NEXT:    v_accvgpr_write_b32 a4, v0
 ; CHECK-NEXT:    v_mov_b32_e32 v0, 0
 ; CHECK-NEXT:    s_waitcnt lgkmcnt(0)
 ; CHECK-NEXT:    global_store_dwordx4 v0, v[224:227], s[0:1] offset:2032
 ; CHECK-NEXT:    v_mov_b32_e32 v0, 0
 ; CHECK-NEXT:    global_store_dwordx4 v0, v[228:231], s[0:1] offset:2016
 ; CHECK-NEXT:    global_store_dwordx4 v0, v[232:235], s[0:1] offset:2000
+; CHECK-NEXT:    global_store_dwordx4 v0, v[240:243], s[0:1] offset:1984
+; CHECK-NEXT:    global_store_dwordx4 v0, v[244:247], s[0:1] offset:1968
 ; CHECK-NEXT:  .Ltmp1:
 ; CHECK-NEXT:    .loc 1 10 1 is_stmt 1 ; test:10:1
-; CHECK-NEXT:    v_accvgpr_write_b32 a4, s12
-; CHECK-NEXT:    v_accvgpr_write_b32 a5, s13
 ; CHECK-NEXT:    v_mov_b64_e32 v[234:235], s[10:11]
 ; CHECK-NEXT:    v_mov_b64_e32 v[232:233], s[8:9]
-; CHECK-NEXT:    v_accvgpr_write_b32 a6, s14
-; CHECK-NEXT:    v_accvgpr_write_b32 a7, s15
+; CHECK-NEXT:    v_mov_b64_e32 v[242:243], s[14:15]
+; CHECK-NEXT:    v_mov_b64_e32 v[240:241], s[12:13]
 ; CHECK-NEXT:    v_mov_b32_e32 v0, 0
-; CHECK-NEXT:    global_store_dwordx4 v0, v[236:239], s[0:1] offset:1984
-; CHECK-NEXT:    v_mfma_f32_16x16x32_f16 a[0:3], v[232:235], a[4:7], a[0:3]
 ; CHECK-NEXT:    s_nop 0
-; CHECK-NEXT:    v_mov_b32_e32 v236, 0
-; CHECK-NEXT:    global_store_dwordx4 v236, v[244:247], s[0:1] offset:1968
-; CHECK-NEXT:    s_nop 4
+; CHECK-NEXT:    v_mfma_f32_16x16x32_f16 a[0:3], v[232:235], v[240:243], a[0:3]
+; CHECK-NEXT:    s_nop 7
 ; CHECK-NEXT:    v_accvgpr_read_b32 v227, a3
 ; CHECK-NEXT:    v_accvgpr_read_b32 v226, a2
 ; CHECK-NEXT:    v_accvgpr_read_b32 v225, a1
 ; CHECK-NEXT:    v_accvgpr_read_b32 v224, a0
 ; CHECK-NEXT:    .loc 1 20 1 ; test:20:1
 ; CHECK-NEXT:    s_nop 1
-; CHECK-NEXT:    v_mfma_f32_16x16x32_f16 v[228:231], v[232:235], a[4:7], v[224:227]
+; CHECK-NEXT:    v_mfma_f32_16x16x32_f16 v[228:231], v[232:235], v[240:243], v[224:227]
 ; CHECK-NEXT:    .loc 1 30 1 ; test:30:1
-; CHECK-NEXT:    v_mfma_f32_16x16x32_f16 v[224:227], a[4:7], v[232:235], v[224:227]
+; CHECK-NEXT:    v_mfma_f32_16x16x32_f16 v[224:227], v[240:243], v[232:235], v[224:227]
 ; CHECK-NEXT:    s_nop 6
 ; CHECK-NEXT:    v_add_f32_e32 v228, 1.0, v228
 ; CHECK-NEXT:    v_add_f32_e32 v229, 2.0, v224
 ; CHECK-NEXT:    v_mov_b32_e32 v224, 0
-; CHECK-NEXT:    global_store_dwordx2 v236, v[228:229], s[0:1]
-; CHECK-NEXT:    global_store_dwordx4 v236, v[240:243], s[0:1] offset:1952
-; CHECK-NEXT:    global_store_dwordx4 v236, v[248:251], s[0:1] offset:1936
-; CHECK-NEXT:    global_store_dwordx4 v236, v[252:255], s[0:1] offset:1920
+; CHECK-NEXT:    global_store_dwordx2 v0, v[228:229], s[0:1]
+; CHECK-NEXT:    global_store_dwordx4 v0, v[236:239], s[0:1] offset:1952
+; CHECK-NEXT:    global_store_dwordx4 v0, v[248:251], s[0:1] offset:1936
+; CHECK-NEXT:    global_store_dwordx4 v0, v[252:255], s[0:1] offset:1920
 ; CHECK-NEXT:    global_store_dwordx4 v224, v[192:195], s[0:1] offset:368
 ; CHECK-NEXT:    global_store_dwordx4 v224, v[196:199], s[0:1] offset:352
 ; CHECK-NEXT:    global_store_dwordx4 v224, v[200:203], s[0:1] offset:336
@@ -530,7 +527,7 @@ define amdgpu_kernel void @single_exit_copy(
 ; CHECK-NEXT:    global_store_dwordx4 v224, v[52:55], s[0:1] offset:928
 ; CHECK-NEXT:    global_store_dwordx4 v224, v[56:59], s[0:1] offset:912
 ; CHECK-NEXT:    global_store_dwordx4 v224, v[60:63], s[0:1] offset:896
-; CHECK-NEXT:    global_store_dwordx4 v224, a[8:11], s[0:1] offset:1136
+; CHECK-NEXT:    global_store_dwordx4 v224, a[4:7], s[0:1] offset:1136
 ; CHECK-NEXT:    global_store_dwordx4 v224, v[4:7], s[0:1] offset:1120
 ; CHECK-NEXT:    global_store_dwordx4 v224, v[8:11], s[0:1] offset:1104
 ; CHECK-NEXT:    global_store_dwordx4 v224, v[12:15], s[0:1] offset:1088
